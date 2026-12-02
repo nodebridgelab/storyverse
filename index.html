@@ -324,7 +324,7 @@ function vRead(id,n){
   if((b.cat==="mature")&&!LS("svc_18",false))return gate("mature");
   const i=Math.min(b.ch.length-1,Math.max(0,(+n||1)-1)),c=b.ch[i];TT.book=id;TT.chi=i;
   return `<div class="wrap"><div class="rd">
-  <div class="cd tools"><a class="bt soft" href="#/book/${id}">☰ Contents</a><button class="bt soft" onclick="fsz(-1)">A−</button><button class="bt soft" onclick="fsz(1)">A+</button><button class="bt alt" onclick="toggleFav('${id}',true)">${favs.includes(id)?"♥ Saved":"♡ Save"}</button><button class="bt" onclick="ttsOpen()">🔊 Listen</button></div>${ttsPanel(c)}
+  <div class="cd tools"><a class="bt soft" href="#/book/${id}">☰ Contents</a><button class="bt soft" onclick="fsz(-1)">A−</button><button class="bt soft" onclick="fsz(1)">A+</button><button class="bt alt" onclick="toggleFav('${id}',true)">${favs.includes(id)?"♥ Saved":"♡ Save"}</button><button class="bt" onclick="ttsOpen()">🔊 Listen</button>${b.cat!=="mature"?`<a class="bt" href="/book/${id}/hi/" style="background:#4E6BE8;font-size:.78rem;padding:8px 12px">🇮🇳 हिंदी</a>`:""}</div>${ttsPanel(c)}
   <article class="cd rbody" style="font-size:${fs}px;line-height:1.85"><div class="cn">${esc(b.title)} · Chapter ${i+1} of ${b.ch.length}</div><h1>${esc(c.t)}</h1>${c.x.split(/\n+/).map(p=>`<p class="para">${esc(p)}</p>`).join("")}</article>
   <div class="rnav">${i>0?`<a class="bt soft" href="#/read/${id}/${i}">← ${esc(b.ch[i-1].t)}</a>`:`<a class="bt soft" href="#/book/${id}">← Book</a>`}
   ${i<b.ch.length-1?`<a class="bt" href="#/read/${id}/${i+2}">${esc(b.ch[i+1].t)} →</a>`:`<a class="bt soft" href="#/cat/${b.cat}">More in ${C(b).n} →</a>`}</div></div></div>`}
