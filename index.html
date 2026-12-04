@@ -530,53 +530,53 @@ async function cloudCatDel(k){
 /* ============ NARRATION (mood voices) ============ */
 /* ── OpenAI TTS — natural voice via Netlify proxy ── */
 const TT={on:false,paused:false,items:[],i:0,gen:0,book:null,chi:0,auto:false,audio:null,
-  cfg:(()=>{const c=LS(“svc_tts”,{})||{},r=+c.rate;return{
-    voice:typeof c.voice===”string”&&[“nova”,”shimmer”,”onyx”,”alloy”,”echo”,”fable”].includes(c.voice)?c.voice:”nova”,
+  cfg:(()=>{const c=LS("svc_tts",{})||{},r=+c.rate;return{
+    voice:typeof c.voice==="string"&&["nova","shimmer","onyx","alloy","echo","fable"].includes(c.voice)?c.voice:"nova",
     rate:r>=0.75&&r<=1.25?r:1}})()};
 function ttsPanel(c){
-  return `<div class=”cd tp” id=”ttsP”><div class=”lbl”>🔊 Listen to this chapter</div>
-  <div class=”r”><label class=”meta”>Voice: </label><select class=”in” id=”ttsVoice” aria-label=”Voice” onchange=”ttsSet(‘voice’,this.value)”>
-    <option value=”nova” ${TT.cfg.voice===”nova”?”selected”:””}>Nova (Natural Female)</option>
-    <option value=”shimmer” ${TT.cfg.voice===”shimmer”?”selected”:””}>Shimmer (Warm Female)</option>
-    <option value=”onyx” ${TT.cfg.voice===”onyx”?”selected”:””}>Onyx (Deep Male)</option>
-    <option value=”alloy” ${TT.cfg.voice===”alloy”?”selected”:””}>Alloy (Neutral)</option>
-    <option value=”echo” ${TT.cfg.voice===”echo”?”selected”:””}>Echo (Male)</option>
-    <option value=”fable” ${TT.cfg.voice===”fable”?”selected”:””}>Fable (Expressive)</option>
+  return `<div class="cd tp" id="ttsP"><div class="lbl">🔊 Listen to this chapter</div>
+  <div class="r"><label class="meta">Voice: </label><select class="in" id="ttsVoice" aria-label="Voice" onchange="ttsSet('voice',this.value)">
+    <option value="nova" ${TT.cfg.voice==="nova"?"selected":""}>Nova (Natural Female)</option>
+    <option value="shimmer" ${TT.cfg.voice==="shimmer"?"selected":""}>Shimmer (Warm Female)</option>
+    <option value="onyx" ${TT.cfg.voice==="onyx"?"selected":""}>Onyx (Deep Male)</option>
+    <option value="alloy" ${TT.cfg.voice==="alloy"?"selected":""}>Alloy (Neutral)</option>
+    <option value="echo" ${TT.cfg.voice==="echo"?"selected":""}>Echo (Male)</option>
+    <option value="fable" ${TT.cfg.voice==="fable"?"selected":""}>Fable (Expressive)</option>
   </select></div>
-  <div class=”r”><span class=”meta”>Speed</span><input type=”range” min=”0.75” max=”1.25” step=”0.05” value=”${TT.cfg.rate}” aria-label=”Speed” oninput=”ttsSet(‘rate’,+this.value)”>
-  <button class=”bt” id=”ttsPlay” onclick=”ttsPlay()”>▶ Play</button>
-  <button class=”bt soft” onclick=”ttsPause()” id=”ttsPauseBtn”>⏸ Pause</button>
-  <button class=”bt soft” onclick=”ttsStop()”>⏹ Stop</button></div>
-  <div class=”st” id=”ttsSt” role=”status”></div>
-  ${c.a&&safeUrl(c.a)?`<div class=”lbl” style=”margin-top:14px”>Recorded narration</div><audio controls preload=”none” src=”${esc(safeUrl(c.a))}”></audio>`:””}</div>`}
-function ttsSt(m){const e=$(“ttsSt”);if(e)e.textContent=m||””}
-function ttsOpen(go){const p=$(“ttsP”);if(!p)return;if(go){p.classList.add(“on”)}else p.classList.toggle(“on”);if(go)ttsPlay()}
+  <div class="r"><span class="meta">Speed</span><input type="range" min="0.75" max="1.25" step="0.05" value="${TT.cfg.rate}" aria-label="Speed" oninput="ttsSet('rate',+this.value)">
+  <button class="bt" id="ttsPlay" onclick="ttsPlay()">▶ Play</button>
+  <button class="bt soft" onclick="ttsPause()" id="ttsPauseBtn">⏸ Pause</button>
+  <button class="bt soft" onclick="ttsStop()">⏹ Stop</button></div>
+  <div class="st" id="ttsSt" role="status"></div>
+  ${c.a&&safeUrl(c.a)?"<div class=\"lbl\" style=\"margin-top:14px\">Recorded narration</div><audio controls preload=\"none\" src=\""+esc(safeUrl(c.a))+"\"></audio>":""}</div>`}
+function ttsSt(m){const e=$("ttsSt");if(e)e.textContent=m||""}
+function ttsOpen(go){const p=$("ttsP");if(!p)return;if(go){p.classList.add("on")}else p.classList.toggle("on");if(go)ttsPlay()}
 function ttsBuild(){const b=byId(TT.book),c=b&&b.ch[TT.chi];TT.items=[];if(!c)return;
   c.x.split(/\n+/).forEach((p,pi)=>{p=p.trim();if(p)TT.items.push({s:p,pi})})}
-function ttsHl(pi){document.querySelectorAll(“.rbody p.speaking”).forEach(e=>e.classList.remove(“speaking”));
-  const el=document.querySelectorAll(“.rbody p.para”)[pi];if(el){el.classList.add(“speaking”);el.scrollIntoView({block:”center”,behavior:”smooth”})}}
+function ttsHl(pi){document.querySelectorAll(".rbody p.speaking").forEach(e=>e.classList.remove("speaking"));
+  const el=document.querySelectorAll(".rbody p.para")[pi];if(el){el.classList.add("speaking");el.scrollIntoView({block:"center",behavior:"smooth"})}}
 async function ttsSpeak(){
   if(!TT.on)return;
   if(TT.i>=TT.items.length){ttsDone();return}
   const it=TT.items[TT.i],gen=TT.gen;
   ttsHl(it.pi);
-  ttsSt(“Loading… paragraph “+(TT.i+1)+” of “+TT.items.length);
+  ttsSt("Loading… paragraph "+(TT.i+1)+" of "+TT.items.length);
   try{
-    const resp=await fetch(“/.netlify/functions/tts”,{
-      method:”POST”,
-      headers:{“Content-Type”:”application/json”},
+    const resp=await fetch("/.netlify/functions/tts",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
       body:JSON.stringify({text:it.s,voice:TT.cfg.voice,speed:TT.cfg.rate})
     });
     if(gen!==TT.gen||!TT.on)return;
-    if(!resp.ok){ttsSt(“Voice error — skipping.”);TT.i++;setTimeout(()=>ttsSpeak(),300);return}
+    if(!resp.ok){ttsSt("Voice error — skipping.");TT.i++;setTimeout(()=>ttsSpeak(),300);return}
     const data=await resp.json();
     if(gen!==TT.gen||!TT.on)return;
     const bytes=Uint8Array.from(atob(data.audioContent),c=>c.charCodeAt(0));
-    const blob=new Blob([bytes],{type:”audio/mp3”});
+    const blob=new Blob([bytes],{type:"audio/mp3"});
     const url=URL.createObjectURL(blob);
     const audio=new Audio(url);
     TT.audio=audio;
-    ttsSt(“Playing… paragraph “+(TT.i+1)+” of “+TT.items.length);
+    ttsSt("Playing… paragraph "+(TT.i+1)+" of "+TT.items.length);
     audio.playbackRate=TT.cfg.rate;
     audio.play();
     audio.onended=()=>{
@@ -589,38 +589,38 @@ async function ttsSpeak(){
       TT.i++;setTimeout(()=>ttsSpeak(),300)};
   }catch(e){
     if(gen!==TT.gen)return;
-    ttsSt(“Network error. Retrying…”);
+    ttsSt("Network error. Retrying…");
     setTimeout(()=>ttsSpeak(),2000)}}
 function ttsPlay(){
   if(TT.on)return;
   if(!TT.items.length||TT.i===0){ttsBuild();TT.i=0}
-  if(!TT.items.length){ttsSt(“Nothing to read.”);return}
+  if(!TT.items.length){ttsSt("Nothing to read.");return}
   TT.on=true;TT.paused=false;TT.gen++;
-  const b=$(“ttsPlay”);if(b)b.textContent=”▶ Playing”;
+  const b=$("ttsPlay");if(b)b.textContent="▶ Playing";
   ttsSpeak()}
 function ttsPause(){
   if(!TT.on&&!TT.paused)return;
   if(TT.on){
     TT.gen++;TT.on=false;TT.paused=true;
     if(TT.audio){TT.audio.pause()}
-    ttsSt(“Paused. Press Play to continue.”);
-    const b=$(“ttsPlay”);if(b)b.textContent=”▶ Resume”
+    ttsSt("Paused. Press Play to continue.");
+    const b=$("ttsPlay");if(b)b.textContent="▶ Resume"
   }else if(TT.paused){
     TT.on=true;TT.paused=false;TT.gen++;
     if(TT.audio&&TT.audio.paused){
       TT.audio.play();
-      ttsSt(“Playing…”);
-      const b=$(“ttsPlay”);if(b)b.textContent=”▶ Playing”
+      ttsSt("Playing…");
+      const b=$("ttsPlay");if(b)b.textContent="▶ Playing"
     }else ttsSpeak()}}
 function ttsStop(silent){
   TT.gen++;TT.on=false;TT.paused=false;TT.i=0;TT.items=[];
   if(TT.audio){TT.audio.pause();TT.audio=null}
-  document.querySelectorAll(“.rbody p.speaking”).forEach(e=>e.classList.remove(“speaking”));
-  if(!silent){ttsSt(“Stopped.”);const b=$(“ttsPlay”);if(b)b.textContent=”▶ Play”}}
+  document.querySelectorAll(".rbody p.speaking").forEach(e=>e.classList.remove("speaking"));
+  if(!silent){ttsSt("Stopped.");const b=$("ttsPlay");if(b)b.textContent="▶ Play"}}
 function ttsDone(){TT.on=false;const b=byId(TT.book);
-  if(b&&TT.chi<b.ch.length-1){TT.auto=true;ttsSt(“Next chapter…”);location.hash=”#/read/”+b.id+”/”+(TT.chi+2)}
-  else{ttsSt(“The end. Thank you for listening.”);const x=$(“ttsPlay”);if(x)x.textContent=”▶ Play”}}
-function ttsSet(k,v){TT.cfg[k]=v;SV(“svc_tts”,TT.cfg)}
+  if(b&&TT.chi<b.ch.length-1){TT.auto=true;ttsSt("Next chapter…");location.hash="#/read/"+b.id+"/"+(TT.chi+2)}
+  else{ttsSt("The end. Thank you for listening.");const x=$("ttsPlay");if(x)x.textContent="▶ Play"}}
+function ttsSet(k,v){TT.cfg[k]=v;SV("svc_tts",TT.cfg)}
 
 /* ============ SITE PAGES: legal, blog ============ */
 const UPDATED="25 October 2026";
@@ -675,14 +675,14 @@ function searchBooks(q){q=String(q||"").toLowerCase().trim();if(!q)return[];
   return BOOKS.filter(b=>(b.cat!=="mature"||openMature())&&(b.title+" "+b.author+" "+b.desc+" "+C(b).n).toLowerCase().includes(q))}
 function safeDec(x){try{return decodeURIComponent(x)}catch(e){return ""}}
 function vSearch(q){const r=searchBooks(q);
-  return `<div class="wrap"><section class="blk"><h1 style="font-size:2rem;margin-bottom:6px">Search</h1><p class="sub">${r.length} result${r.length===1?"":"s"} for “${esc(q)}”</p>
-  ${r.length?`<div class="grid">${r.map(card).join("")}</div>`:`<div class="cd note">Nothing matched. Try a mood such as “sad”, or ask the story guide.</div>`}</section></div>`}
+  return `<div class="wrap"><section class="blk"><h1 style="font-size:2rem;margin-bottom:6px">Search</h1><p class="sub">${r.length} result${r.length===1?"":"s"} for "${esc(q)}"</p>
+  ${r.length?`<div class="grid">${r.map(card).join("")}</div>`:`<div class="cd note">Nothing matched. Try a mood such as "sad", or ask the story guide.</div>`}</section></div>`}
 (function(){const q=$("q"),box=$("sug");if(!q||!box)return;let t=0;
   function show(){const v=q.value.trim().toLowerCase();if(v.length<1){box.classList.remove("on");box.innerHTML="";return}
     const cats=Object.entries(CATS).filter(([k,c])=>c.n.toLowerCase().includes(v)&&(k!=="mature"||openMature())).slice(0,3);
     const bks=searchBooks(v).slice(0,5);
     box.innerHTML=cats.map(([k,c])=>`<a href="#/cat/${k}">${c.g} ${c.n} <span class="meta">category</span></a>`).join("")+bks.map(b=>`<a href="#/book/${b.id}">${b.g||C(b).g} ${esc(b.title)} <span class="meta">${esc(C(b).n)}</span></a>`).join("")+
-      `<a href="#/search/${encodeURIComponent(q.value.trim())}">🔎 See all results for “${esc(q.value.trim())}”</a>`;box.classList.add("on")}
+      `<a href="#/search/${encodeURIComponent(q.value.trim())}">🔎 See all results for "${esc(q.value.trim())}"</a>`;box.classList.add("on")}
   q.addEventListener("input",show);q.addEventListener("focus",show);
   q.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.value.trim()){e.preventDefault();location.hash="#/search/"+encodeURIComponent(q.value.trim());box.classList.remove("on");q.blur()}if(e.key==="Escape")box.classList.remove("on")});
   box.addEventListener("click",()=>{setTimeout(()=>{box.classList.remove("on");q.value=""},50)});
@@ -708,14 +708,14 @@ function sgLocal(msg){
     pendScroll=sel;location.hash="#/home";return{text:"Taking you to the home page and scrolling there."}}
   const pg=lo.match(/\b(open|go to|take me to|show me)\s+(?:the\s+)?(home|library|blog|privacy|terms)\b/);
   if(pg){const m={home:"#/home",library:"#/library",blog:"#/blog",privacy:"#/privacy",terms:"#/terms"};location.hash=m[pg[2]];return{text:"Opening "+pg[2]+"."}}
-  for(const b of BOOKS){if(lo.includes(b.title.toLowerCase())&&/\b(open|read|take|show|go)\b/.test(lo)){location.hash="#/book/"+b.id;return{text:"Opening “"+b.title+"”."}}}
+  for(const b of BOOKS){if(lo.includes(b.title.toLowerCase())&&/\b(open|read|take|show|go)\b/.test(lo)){location.hash="#/book/"+b.id;return{text:'Opening “'+b.title+'”.'}}}
   for(const [k,c] of Object.entries(CATS)){const nm=c.n.toLowerCase().replace(/ 18\+/,"").split(" ")[0];if(nm&&lo.includes(nm)&&/\b(open|go to|take me|show me|browse)\b/.test(lo)){location.hash="#/cat/"+k;return{text:"Opening "+c.n+"."}}}
-  if(/\b(surprise|random|anything)\b/.test(lo)){const pool=BOOKS.filter(ok);if(!pool.length)return{text:"There are no stories yet."};const b=pool[Math.floor(Math.random()*pool.length)];location.hash="#/book/"+b.id;return{text:"How about “"+b.title+"”? Opening it now."}}
+  if(/\b(surprise|random|anything)\b/.test(lo)){const pool=BOOKS.filter(ok);if(!pool.length)return{text:"There are no stories yet."};const b=pool[Math.floor(Math.random()*pool.length)];location.hash="#/book/"+b.id;return{text:'How about “'+b.title+'”? Opening it now.'}}
   const cats=[];MOODS.forEach(([re,k])=>{if(re.test(lo)&&CATS[k])cats.push(k)});
   Object.entries(CATS).forEach(([k,c])=>{if(c.custom&&lo.includes(c.n.toLowerCase()))cats.push(k)});
   const words=lo.replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));
   const ranked=BOOKS.filter(ok).map(b=>({b,s:sgScore(b,words,cats)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
-  if(!ranked.length)return{text:"I could not match that. Tell me a feeling, such as sad, funny, romantic or mysterious, or say “surprise me”."};
+  if(!ranked.length)return{text:'I could not match that. Tell me a feeling, such as sad, funny, romantic or mysterious, or say “surprise me”.'};
   return{text:cats.length?"These fit that mood:":"These look closest to what you described:",links:ranked.map(x=>({t:x.b.title+" · "+C(x.b).n,h:"#/book/"+x.b.id}))}}
 async function sgAsk(msg){
   msg=msg.trim().slice(0,200);if(!msg)return;sgAdd("u",msg);
