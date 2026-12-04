@@ -528,55 +528,99 @@ async function cloudCatDel(k){
   catch(e){toast("Could not delete: "+String(e.message).slice(0,80))}}
 
 /* ============ NARRATION (mood voices) ============ */
-const MOOD={candy:{r:1.05,p:1.1,gap:300,n:"Lively and warm"},lav:{r:.9,p:1.15,gap:450,n:"Soft and romantic"},nocturne:{r:.84,p:.8,gap:600,n:"Dark and slow"},forest:{r:.98,p:.95,gap:380,n:"Steady and confident"},mint:{r:.8,p:.9,gap:750,n:"Gentle and sorrowful"}};
-const TT={on:false,paused:false,items:[],i:0,gen:0,tm:0,book:null,chi:0,auto:false,cfg:(()=>{const c=LS("svc_tts",{})||{},r=+c.rate;return{mood:(c.mood==="auto"||(typeof c.mood==="string"&&MOOD.hasOwnProperty(c.mood)))?c.mood:"auto",vname:typeof c.vname==="string"?c.vname.slice(0,120):"",rate:r>=0.6&&r<=1.4?r:1}})()};
-const HAS_TTS=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
+/* ── OpenAI TTS — natural voice via Netlify proxy ── */
+const TT={on:false,paused:false,items:[],i:0,gen:0,book:null,chi:0,auto:false,audio:null,
+  cfg:(()=>{const c=LS(“svc_tts”,{})||{},r=+c.rate;return{
+    voice:typeof c.voice===”string”&&[“nova”,”shimmer”,”onyx”,”alloy”,”echo”,”fable”].includes(c.voice)?c.voice:”nova”,
+    rate:r>=0.75&&r<=1.25?r:1}})()};
 function ttsPanel(c){
-  return `<div class="cd tp" id="ttsP"><div class="lbl">Listen to this chapter</div>
-  ${HAS_TTS?`<div class="r"><select class="in" id="ttsMood" aria-label="Voice mood" onchange="ttsSet('mood',this.value)"><option value="auto" ${TT.cfg.mood==="auto"?"selected":""}>Mood: match the story</option>${Object.entries(MOOD).map(([k,m])=>`<option value="${k}" ${TT.cfg.mood===k?"selected":""}>${esc(m.n)}</option>`).join("")}</select>
-  <select class="in" id="ttsVoice" aria-label="Voice" onchange="ttsSet('vname',this.value)"></select></div>
-  <div class="r"><span class="meta">Speed</span><input type="range" min="0.6" max="1.4" step="0.05" value="${TT.cfg.rate}" aria-label="Speed" oninput="ttsSet('rate',+this.value)">
-  <button class="bt" id="ttsPlay" onclick="ttsPlay()">▶ Play</button><button class="bt soft" onclick="ttsPause()">⏸ Pause</button><button class="bt soft" onclick="ttsStop()">⏹ Stop</button></div>
-  <div class="st" id="ttsSt" role="status"></div>`:`<p class="meta" style="margin-top:8px">This browser can't read text aloud. Try Chrome, Edge or Safari.</p>`}
-  ${c.a&&safeUrl(c.a)?`<div class="lbl" style="margin-top:14px">Recorded narration</div><audio controls preload="none" src="${esc(safeUrl(c.a))}"></audio>`:""}</div>`}
-function ttsSt(m){const e=$("ttsSt");if(e)e.textContent=m||""}
-function ttsVoices(){const sel=$("ttsVoice");if(!sel||!HAS_TTS)return;const b=byId(TT.book);if(!b)return;
-  const hi=/[ऀ-ॿ]/.test(b.ch[TT.chi].x),all=speechSynthesis.getVoices();
-  let list=all.filter(v=>v.lang.toLowerCase().startsWith(hi?"hi":"en"));if(!list.length)list=all;
-  list=list.slice().sort((a,b2)=>(b2.lang==="en-IN")-(a.lang==="en-IN")||a.name.localeCompare(b2.name));
-  sel.innerHTML=list.length?list.map(v=>`<option value="${esc(v.name)}" ${v.name===TT.cfg.vname?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join(""):`<option value="">Default voice</option>`;
-  if(list.length&&!list.some(v=>v.name===TT.cfg.vname))TT.cfg.vname=list[0].name}
-if(HAS_TTS)speechSynthesis.onvoiceschanged=()=>ttsVoices();
-function ttsOpen(go){const p=$("ttsP");if(!p)return;if(go){p.classList.add("on")}else p.classList.toggle("on");ttsVoices();if(go)ttsPlay()}
+  return `<div class=”cd tp” id=”ttsP”><div class=”lbl”>🔊 Listen to this chapter</div>
+  <div class=”r”><label class=”meta”>Voice: </label><select class=”in” id=”ttsVoice” aria-label=”Voice” onchange=”ttsSet(‘voice’,this.value)”>
+    <option value=”nova” ${TT.cfg.voice===”nova”?”selected”:””}>Nova (Natural Female)</option>
+    <option value=”shimmer” ${TT.cfg.voice===”shimmer”?”selected”:””}>Shimmer (Warm Female)</option>
+    <option value=”onyx” ${TT.cfg.voice===”onyx”?”selected”:””}>Onyx (Deep Male)</option>
+    <option value=”alloy” ${TT.cfg.voice===”alloy”?”selected”:””}>Alloy (Neutral)</option>
+    <option value=”echo” ${TT.cfg.voice===”echo”?”selected”:””}>Echo (Male)</option>
+    <option value=”fable” ${TT.cfg.voice===”fable”?”selected”:””}>Fable (Expressive)</option>
+  </select></div>
+  <div class=”r”><span class=”meta”>Speed</span><input type=”range” min=”0.75” max=”1.25” step=”0.05” value=”${TT.cfg.rate}” aria-label=”Speed” oninput=”ttsSet(‘rate’,+this.value)”>
+  <button class=”bt” id=”ttsPlay” onclick=”ttsPlay()”>▶ Play</button>
+  <button class=”bt soft” onclick=”ttsPause()” id=”ttsPauseBtn”>⏸ Pause</button>
+  <button class=”bt soft” onclick=”ttsStop()”>⏹ Stop</button></div>
+  <div class=”st” id=”ttsSt” role=”status”></div>
+  ${c.a&&safeUrl(c.a)?`<div class=”lbl” style=”margin-top:14px”>Recorded narration</div><audio controls preload=”none” src=”${esc(safeUrl(c.a))}”></audio>`:””}</div>`}
+function ttsSt(m){const e=$(“ttsSt”);if(e)e.textContent=m||””}
+function ttsOpen(go){const p=$(“ttsP”);if(!p)return;if(go){p.classList.add(“on”)}else p.classList.toggle(“on”);if(go)ttsPlay()}
 function ttsBuild(){const b=byId(TT.book),c=b&&b.ch[TT.chi];TT.items=[];if(!c)return;
-  c.x.split(/\n+/).forEach((p,pi)=>{const ss=p.match(/[^.!?।…]+[.!?।…]*["”']?\s*/g)||[p];ss.forEach((s,k)=>{s=s.trim();if(s)TT.items.push({s,pi,last:k===ss.length-1})})})}
-function ttsHl(pi){document.querySelectorAll(".rbody p.speaking").forEach(e=>e.classList.remove("speaking"));
-  const el=document.querySelectorAll(".rbody p.para")[pi];if(el){el.classList.add("speaking");el.scrollIntoView({block:"center",behavior:"smooth"})}}
-function ttsSpeak(){
-  if(!TT.on)return;if(TT.i>=TT.items.length){ttsDone();return}
-  const it=TT.items[TT.i],b=byId(TT.book);if(!b){ttsStop(true);return}
-  const base=MOOD[C(b).t]||MOOD.candy,m=TT.cfg.mood==="auto"?base:(MOOD[TT.cfg.mood]||base),gen=TT.gen;
-  const u=new SpeechSynthesisUtterance(it.s);let r=m.r*TT.cfg.rate,p=m.p;
-  if(/^["“'‘]/.test(it.s)){p+=.12;r+=.03}
-  if(/\?["”']?$/.test(it.s))p+=.1;
-  if(/!["”']?$/.test(it.s)){r+=.08;p+=.08}
-  if(/(…|\.\.\.)["”']?$/.test(it.s))r-=.08;
-  u.rate=Math.min(2,Math.max(.5,r));u.pitch=Math.min(2,Math.max(.1,p));
-  const v=speechSynthesis.getVoices().find(x=>x.name===TT.cfg.vname);
-  if(v){u.voice=v;u.lang=v.lang}else if(/[ऀ-ॿ]/.test(it.s))u.lang="hi-IN";
+  c.x.split(/\n+/).forEach((p,pi)=>{p=p.trim();if(p)TT.items.push({s:p,pi})})}
+function ttsHl(pi){document.querySelectorAll(“.rbody p.speaking”).forEach(e=>e.classList.remove(“speaking”));
+  const el=document.querySelectorAll(“.rbody p.para”)[pi];if(el){el.classList.add(“speaking”);el.scrollIntoView({block:”center”,behavior:”smooth”})}}
+async function ttsSpeak(){
+  if(!TT.on)return;
+  if(TT.i>=TT.items.length){ttsDone();return}
+  const it=TT.items[TT.i],gen=TT.gen;
   ttsHl(it.pi);
-  u.onend=()=>{if(gen!==TT.gen||!TT.on)return;const gap=it.last?m.gap:90;TT.i++;TT.tm=setTimeout(ttsSpeak,gap)};
-  u.onerror=e=>{if(gen!==TT.gen)return;if(e.error==="interrupted"||e.error==="canceled")return;TT.i++;ttsSpeak()};
-  speechSynthesis.speak(u)}
-function ttsPlay(){if(!HAS_TTS){ttsSt("Read-aloud is not supported in this browser.");return}
-  if(TT.on)return;if(!TT.items.length||!TT.paused){ttsBuild();TT.i=0}
-  if(!TT.items.length){ttsSt("Nothing to read.");return}
-  TT.on=true;TT.paused=false;TT.gen++;speechSynthesis.cancel();ttsSt("Reading…");const b=$("ttsPlay");if(b)b.textContent="▶ Play";setTimeout(ttsSpeak,80)}
-function ttsPause(){if(!TT.on)return;TT.gen++;TT.on=false;TT.paused=true;clearTimeout(TT.tm);speechSynthesis.cancel();ttsSt("Paused. Press Play to continue.");const b=$("ttsPlay");if(b)b.textContent="▶ Resume"}
-function ttsStop(silent){TT.gen++;TT.on=false;TT.paused=false;TT.i=0;TT.items=[];clearTimeout(TT.tm);try{if(HAS_TTS)speechSynthesis.cancel()}catch(e){}
-  document.querySelectorAll(".rbody p.speaking").forEach(e=>e.classList.remove("speaking"));if(!silent){ttsSt("Stopped.");const b=$("ttsPlay");if(b)b.textContent="▶ Play"}}
-function ttsDone(){const b=byId(TT.book);TT.on=false;if(b&&TT.chi<b.ch.length-1){TT.auto=true;ttsSt("Next chapter…");location.hash="#/read/"+b.id+"/"+(TT.chi+2)}else{ttsSt("The end. Thank you for listening.");const x=$("ttsPlay");if(x)x.textContent="▶ Play"}}
-function ttsSet(k,v){TT.cfg[k]=v;SV("svc_tts",TT.cfg);if(TT.on){TT.gen++;clearTimeout(TT.tm);speechSynthesis.cancel();TT.on=true;ttsSpeak()}}
+  ttsSt(“Loading… paragraph “+(TT.i+1)+” of “+TT.items.length);
+  try{
+    const resp=await fetch(“/.netlify/functions/tts”,{
+      method:”POST”,
+      headers:{“Content-Type”:”application/json”},
+      body:JSON.stringify({text:it.s,voice:TT.cfg.voice,speed:TT.cfg.rate})
+    });
+    if(gen!==TT.gen||!TT.on)return;
+    if(!resp.ok){ttsSt(“Voice error — skipping.”);TT.i++;setTimeout(()=>ttsSpeak(),300);return}
+    const data=await resp.json();
+    if(gen!==TT.gen||!TT.on)return;
+    const bytes=Uint8Array.from(atob(data.audioContent),c=>c.charCodeAt(0));
+    const blob=new Blob([bytes],{type:”audio/mp3”});
+    const url=URL.createObjectURL(blob);
+    const audio=new Audio(url);
+    TT.audio=audio;
+    ttsSt(“Playing… paragraph “+(TT.i+1)+” of “+TT.items.length);
+    audio.playbackRate=TT.cfg.rate;
+    audio.play();
+    audio.onended=()=>{
+      URL.revokeObjectURL(url);
+      if(gen!==TT.gen||!TT.on)return;
+      TT.i++;ttsSpeak()};
+    audio.onerror=()=>{
+      URL.revokeObjectURL(url);
+      if(gen!==TT.gen)return;
+      TT.i++;setTimeout(()=>ttsSpeak(),300)};
+  }catch(e){
+    if(gen!==TT.gen)return;
+    ttsSt(“Network error. Retrying…”);
+    setTimeout(()=>ttsSpeak(),2000)}}
+function ttsPlay(){
+  if(TT.on)return;
+  if(!TT.items.length||TT.i===0){ttsBuild();TT.i=0}
+  if(!TT.items.length){ttsSt(“Nothing to read.”);return}
+  TT.on=true;TT.paused=false;TT.gen++;
+  const b=$(“ttsPlay”);if(b)b.textContent=”▶ Playing”;
+  ttsSpeak()}
+function ttsPause(){
+  if(!TT.on&&!TT.paused)return;
+  if(TT.on){
+    TT.gen++;TT.on=false;TT.paused=true;
+    if(TT.audio){TT.audio.pause()}
+    ttsSt(“Paused. Press Play to continue.”);
+    const b=$(“ttsPlay”);if(b)b.textContent=”▶ Resume”
+  }else if(TT.paused){
+    TT.on=true;TT.paused=false;TT.gen++;
+    if(TT.audio&&TT.audio.paused){
+      TT.audio.play();
+      ttsSt(“Playing…”);
+      const b=$(“ttsPlay”);if(b)b.textContent=”▶ Playing”
+    }else ttsSpeak()}}
+function ttsStop(silent){
+  TT.gen++;TT.on=false;TT.paused=false;TT.i=0;TT.items=[];
+  if(TT.audio){TT.audio.pause();TT.audio=null}
+  document.querySelectorAll(“.rbody p.speaking”).forEach(e=>e.classList.remove(“speaking”));
+  if(!silent){ttsSt(“Stopped.”);const b=$(“ttsPlay”);if(b)b.textContent=”▶ Play”}}
+function ttsDone(){TT.on=false;const b=byId(TT.book);
+  if(b&&TT.chi<b.ch.length-1){TT.auto=true;ttsSt(“Next chapter…”);location.hash=”#/read/”+b.id+”/”+(TT.chi+2)}
+  else{ttsSt(“The end. Thank you for listening.”);const x=$(“ttsPlay”);if(x)x.textContent=”▶ Play”}}
+function ttsSet(k,v){TT.cfg[k]=v;SV(“svc_tts”,TT.cfg)}
 
 /* ============ SITE PAGES: legal, blog ============ */
 const UPDATED="25 October 2026";

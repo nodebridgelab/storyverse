@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /netlify/
+
 Sitemap: https://storyverse-reads.netlify.app/sitemap.xml
+
+# Hindi content
+Allow: /book/*/hi/
+
+# Category pages
+Allow: /category/
