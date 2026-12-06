@@ -8,7 +8,7 @@
 <title>STORYVERSE — Clay 3D Stories</title>
 <meta name="description" content="STORYVERSE: original stories and novels in every mood, in a 3D clay-style reading space.">
 <meta name="google-site-verification" content="hwJgtTp_r04J9GOO31GTl6ww0VoeRUPXAsMYPRKQi4U" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://www.googletagservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://cxgtcopwwmjvcxqiojhc.supabase.co https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://googleads.g.doubleclick.net; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://tpc.googlesyndication.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://www.googletagservices.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://cxgtcopwwmjvcxqiojhc.supabase.co https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://googleads.g.doubleclick.net; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://tpc.googlesyndication.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){document.documentElement.style.display="none"}</script>
 <meta name="robots" content="index,follow">
@@ -53,8 +53,7 @@ header{position:sticky;top:0;z-index:50;padding:12px 0 8px;background:var(--bg);
 .tilt .gl{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:74px;color:#fff;transform:translateZ(70px);text-shadow:4px 6px 0 var(--a1d)}
 .tilt .tt{position:absolute;left:14px;right:14px;top:150px;text-align:center;font-family:var(--serif);font-weight:800;font-size:1.25rem;color:#fff;transform:translateZ(46px)}
 .tilt .au{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#fff;opacity:.85;transform:translateZ(22px)}
-.tilt .orb{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--a2);box-shadow:inset -4px -4px 8px var(--a2d),inset 4px 4px 8px var(--a2l);right:-14px;top:30px;transform:translateZ(90px)}
-.tilt .orb.b{width:30px;height:30px;left:-10px;top:auto;bottom:70px;right:auto;transform:translateZ(60px);background:#F6C445;box-shadow:inset -3px -3px 6px #c99a1d,inset 3px 3px 6px #fbe08a}
+.tilt .orb{display:none}.tilt .orb.b{display:none}
 /* sections */
 section.blk{padding:34px 0}
 .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
@@ -67,16 +66,17 @@ section.blk{padding:34px 0}
 .face{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:800;font-size:.85rem;text-align:center;padding:8px;backface-visibility:hidden;background:var(--a1);box-shadow:inset -5px -5px 10px var(--a1d),inset 5px 5px 10px var(--a1l)}
 .face i{font-style:normal;font-size:2rem}
 /* 3D shelf */
-.shelf{display:flex;gap:26px;overflow-x:auto;padding:30px 20px 44px;perspective:900px;scrollbar-width:none;position:relative}
+.shelf{display:flex;gap:26px;overflow-x:auto;padding:30px 20px 0;perspective:900px;scrollbar-width:none;position:relative}
 .shelf::-webkit-scrollbar{display:none}
-.shelfwrap{position:relative}
-.shelfwrap::after{content:"";position:absolute;left:10px;right:10px;bottom:20px;height:16px;border-radius:10px;background:var(--cd);box-shadow:4px 4px 9px var(--lo),-3px -3px 8px var(--hi)}
-.bk{flex:none;width:92px;height:136px;position:relative;transform-style:preserve-3d;transform:rotateY(-32deg);transition:transform .5s;display:block;margin-right:8px}
+.shelfwrap{position:relative;padding-bottom:60px}
+.shelfwrap::after{content:"";position:absolute;left:10px;right:10px;bottom:38px;height:16px;border-radius:10px;background:var(--cd);box-shadow:4px 4px 9px var(--lo),-3px -3px 8px var(--hi);z-index:0}
+.bk{flex:none;width:92px;position:relative;transform-style:preserve-3d;transform:rotateY(-32deg);transition:transform .5s;display:flex;flex-direction:column;align-items:center;margin-right:8px}
 .bk:hover,.bk:focus-visible{transform:rotateY(-4deg) translateY(-12px)}
+.bk-book{width:92px;height:136px;position:relative;transform-style:preserve-3d;flex-shrink:0}
 .bk .f{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:var(--a1);color:#fff;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:800;font-size:.8rem;box-shadow:inset -4px -4px 8px var(--a1d),inset 4px 4px 8px var(--a1l)}
 .bk .f i{font-style:normal;font-size:1.7rem;margin-bottom:6px}
 .bk .s{position:absolute;top:0;bottom:0;width:22px;right:-11px;transform:rotateY(90deg);background:var(--a1d);border-radius:0 6px 6px 0}
-.bkname{position:absolute;top:150px;left:0;width:110px;font-size:.72rem;font-weight:800;text-align:center;opacity:.8;transform:translateX(-8px)}
+.bkname{display:block;width:110px;font-size:.68rem;font-weight:800;text-align:center;opacity:.75;margin-top:8px;line-height:1.3;padding:0 4px;position:relative;z-index:1}
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .bcard{padding:16px;display:flex;gap:14px;align-items:center;transition:transform .25s}
@@ -125,6 +125,12 @@ textarea.in{resize:vertical;line-height:1.5}
 .tp .st{font-size:.8rem;opacity:.8;margin-top:8px;min-height:1.2em}
 .rbody p.speaking{outline:2px solid var(--a2);outline-offset:6px;border-radius:8px;background:var(--hi)}
 .tp audio{width:100%;margin-top:10px}
+/* Waveform canvas */
+#ttsWave{display:block;width:100%;height:48px;border-radius:12px;margin-top:10px;opacity:0;transition:opacity .4s}
+#ttsWave.on{opacity:1}
+/* Liquid copy button */
+#shCopyBtn{position:relative;overflow:hidden;border:none;background:transparent;padding:0;cursor:pointer;width:100%}
+#shCopyCanvas{display:block;width:100%;height:52px;border-radius:16px}
 /* search, guide, pages */
 .srch{position:relative;padding-top:6px}
 .srch input{margin:0}
@@ -132,8 +138,9 @@ textarea.in{resize:vertical;line-height:1.5}
 .sug.on{display:block}
 .sug a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;font-weight:700;font-size:.88rem}
 .sug a:hover,.sug a:focus{background:var(--bg)}
-.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:120}
-.sgp{position:fixed;right:14px;bottom:134px;width:min(380px,calc(100vw - 28px));max-height:76vh;z-index:130;display:none;flex-direction:column;padding:14px}
+.fab{display:none}
+.fab-inline{display:block;width:100%;margin:18px 0 4px;padding:16px;font-size:1rem;border-radius:18px;text-align:center}
+.sgp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100vw);max-height:82vh;z-index:130;display:none;flex-direction:column;padding:14px 16px 20px;border-radius:24px 24px 0 0}
 .sgp.on{display:flex}
 .sgh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .sgm{overflow:auto;flex:1;min-height:120px;max-height:38vh;display:flex;flex-direction:column;gap:8px;padding:4px}
@@ -152,19 +159,65 @@ textarea.in{resize:vertical;line-height:1.5}
 .doc h1{font-size:2rem;margin-bottom:6px}.doc h2{font-size:1.15rem;margin:22px 0 6px}
 .doc p{margin:8px 0}
 .warn{font-size:.82rem;padding:12px 16px;margin:14px 0}
+
+/* ── dark mode ── */
+html[data-dm="1"]{filter:none}
+html[data-dm="1"] body{background:var(--bg);color:var(--tx)}
+/* dark mode uses nocturne palette — applied via applyTheme override */
+.dm-btn{display:flex;align-items:center;gap:7px;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:20px;background:var(--cd);color:var(--tx);box-shadow:4px 4px 8px var(--lo),-3px -3px 7px var(--hi);cursor:pointer;border:none;font-family:inherit;transition:.25s}
+.dm-btn:hover{transform:translateY(-1px)}
+
+/* ── font size slider ── */
+.fslider-wrap{display:flex;align-items:center;gap:10px;padding:10px 16px;margin-bottom:10px;flex-wrap:wrap}
+.fslider-wrap label{font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8;white-space:nowrap}
+.fslider-wrap input[type=range]{accent-color:var(--a1);flex:1;min-width:100px;max-width:180px;height:6px;cursor:pointer}
+.fslider-wrap span{font-weight:800;font-size:.82rem;min-width:28px;text-align:right;opacity:.8}
+
+/* ── share button ── */
+.share-btn{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.82rem;padding:8px 15px;border-radius:20px;background:var(--cd);color:var(--tx);box-shadow:4px 4px 8px var(--lo),-3px -3px 7px var(--hi);cursor:pointer;border:none;font-family:inherit;transition:.2s}
+.share-btn:hover{transform:translateY(-2px)}
+.share-sheet{position:fixed;bottom:0;left:0;right:0;z-index:250;padding:20px 20px calc(20px + env(safe-area-inset-bottom));background:var(--cd);border-radius:28px 28px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.18);display:none;flex-direction:column;gap:14px}
+.share-sheet.on{display:flex}
+.share-sheet h3{font-size:1.1rem;text-align:center}
+.share-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.share-row a,.share-row button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.78rem;font-weight:800;padding:12px 16px;border-radius:20px;background:var(--bg);box-shadow:4px 4px 8px var(--lo),-3px -3px 7px var(--hi);min-width:70px;border:none;font-family:inherit;color:var(--tx);cursor:pointer;transition:.2s;text-decoration:none}
+.share-row a:hover,.share-row button:hover{transform:translateY(-2px)}
+.share-row span{font-size:1.5rem;line-height:1}
+.share-overlay{position:fixed;inset:0;z-index:249;background:rgba(0,0,0,.4);display:none}
+.share-overlay.on{display:block}
+
+/* ── push notifications ── */
+.notif-btn{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.82rem;padding:8px 15px;border-radius:20px;background:var(--cd);color:var(--tx);box-shadow:4px 4px 8px var(--lo),-3px -3px 7px var(--hi);cursor:pointer;border:none;font-family:inherit;transition:.2s}
+.notif-btn:hover{transform:translateY(-1px)}
+.notif-btn[data-on="1"]{background:var(--a1);color:#fff;box-shadow:inset -3px -3px 6px var(--a1d),inset 3px 3px 6px var(--a1l)}
+/* FILE UPLOADS */
+.upzone{border:2.5px dashed var(--a1);border-radius:18px;padding:36px 20px;text-align:center;cursor:pointer;transition:.2s;background:var(--cd);position:relative}
+.upzone.drag{border-color:var(--a2);background:var(--hi)}
+.upzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upzone .upicon{font-size:2.4rem;margin-bottom:10px}
+.upzone .uplabel{font-weight:800;font-size:1rem;margin-bottom:4px}
+.upzone .upsub{font-size:.8rem;opacity:.6}
+.upfile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--cd);box-shadow:4px 4px 9px var(--lo),-3px -3px 7px var(--hi);margin-bottom:10px}
+.upfile .upfi{font-size:1.6rem;flex-shrink:0}
+.upfile .upfn{font-weight:700;font-size:.9rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upfile .upfm{font-size:.75rem;opacity:.6}
+.upfile .upfdl{margin-left:auto;display:flex;gap:8px}
+.upbar{height:5px;border-radius:4px;background:var(--a1);margin-top:6px;transition:width .3s}
 </style>
 <link rel="canonical" href="https://storyverse-reads.netlify.app/"><meta property="og:url" content="https://storyverse-reads.netlify.app/"><script type="application/ld+json" id="ld0">{"@context": "https://schema.org", "@type": "WebSite", "name": "STORYVERSE", "url": "https://storyverse-reads.netlify.app/"}</script></head>
 <body>
 <div class="prog" id="prog"></div>
 <header><div class="wrap">
   <div class="top"><a class="brand" href="#/home">STORY<b>VERSE</b></a><span class="sp"></span>
+    <button class="dm-btn" id="dmBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
+    <button class="notif-btn" id="notifBtn" onclick="toggleNotif()" aria-label="Weekly story notifications">🔔</button>
     <a class="bt soft" href="#/library" style="padding:9px 16px">&#9825; Library</a></div>
-  <div class="srch"><input class="in" id="q" type="search" placeholder="Search stories or moods" aria-label="Search stories" autocomplete="off" maxlength="80"><div class="cd sug" id="sug" role="listbox"></div></div>
+  <div class="srch"><input class="in" id="q" type="search" placeholder="Find a story that feels right" aria-label="Search stories" autocomplete="off" maxlength="80"><div class="cd sug" id="sug" role="listbox"></div></div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
 </div></header>
 <main id="app"><div style="max-width:900px;margin:0 auto;padding:20px"><h1>STORYVERSE</h1><p>Original stories to read and listen to, in every mood.</p><p>STORYVERSE is a small library of original fiction told in short chapters. Pick a mood, open a story, and read on your phone or let a voice read it aloud. Every category has its own colours, from candy-bright casual stories to quiet mint-green tales of healing, and a story guide can suggest what to read next.</p><h2>Categories</h2><ul><li><a href="/category/casual/">Casual</a></li><li><a href="/category/romance/">Romance</a></li><li><a href="/category/business/">Business</a></li><li><a href="/category/sad/">Sad &amp; Healing</a></li><li><a href="/category/mystery/">Mystery &amp; Adventure</a></li></ul><h2>Stories</h2><ul><li><a href="/book/tuesday-tiffin/">The Tuesday Tiffin Club</a></li><li><a href="/book/monsoon-platform/">Monsoon at Platform Nine</a></li><li><a href="/book/sixth-floor/">The Sixth Floor Gamble</a></li><li><a href="/book/river-kept/">What the River Kept</a></li><li><a href="/book/last-lighthouse/">The Last Lighthouse of Kanyakumari</a></li><li><a href="/book/silent-city/">Letters from a Silent City</a></li><li><a href="/book/casual-the-last-samosa/">The Last Samosa</a></li><li><a href="/book/casual-the-wall-between-us/">The Wall Between Us</a></li><li><a href="/book/casual-chai-for-the-whole-lane/">Chai for the Whole Lane</a></li><li><a href="/book/casual-grandpa-learns-to-text/">Grandpa Learns to Text</a></li><li><a href="/book/casual-the-tiffin-mixup/">The Tiffin Mix-Up</a></li><li><a href="/book/casual-the-plant-lady/">The Plant Lady</a></li><li><a href="/book/casual-the-sunday-market/">The Sunday Market</a></li><li><a href="/book/casual-the-wrong-delivery/">The Wrong Delivery</a></li><li><a href="/book/casual-power-cut-at-eleven/">Power Cut at Eleven</a></li><li><a href="/book/casual-the-borrower/">The Borrower</a></li><li><a href="/book/casual-late-night-chai-stall/">Late Night Chai Stall</a></li><li><a href="/book/casual-novel-the-fourth-floor-club/">The Fourth Floor Club</a></li><li><a href="/book/sad-the-unsent-letters/">The Unsent Letters</a></li><li><a href="/book/sad-monsoon-tenant/">Monsoon Tenant</a></li><li><a href="/book/sad-the-empty-swing/">The Empty Swing</a></li><li><a href="/book/sad-the-last-voicemail/">The Last Voicemail</a></li><li><a href="/book/sad-the-cricket-bat/">The Cricket Bat</a></li><li><a href="/book/sad-a-chair-at-the-table/">A Chair at the Table</a></li><li><a href="/book/sad-the-forwarded-joke/">The Forwarded Joke</a></li><li><a href="/book/sad-moving-day/">Moving Day</a></li><li><a href="/book/sad-the-yellow-scooter/">The Yellow Scooter</a></li><li><a href="/book/sad-retirement-speech/">Retirement Speech</a></li><li><a href="/book/sad-the-bench-by-the-lake/">The Bench by the Lake</a></li><li><a href="/book/sad-novel-the-year-of-small-goodbyes/">The Year of Small Goodbyes</a></li><li><a href="/book/romance-the-carpool/">The Carpool</a></li><li><a href="/book/romance-second-attempt/">Second Attempt</a></li><li><a href="/book/romance-the-library-fine/">The Library Fine</a></li><li><a href="/book/romance-rainy-season-neighbour/">Rainy Season Neighbour</a></li><li><a href="/book/romance-the-wedding-guest/">The Wedding Guest</a></li><li><a href="/book/romance-translated-letters/">Translated Letters</a></li><li><a href="/book/romance-the-dog-walker/">The Dog Walker</a></li><li><a href="/book/romance-the-long-train/">The Long Train</a></li><li><a href="/book/romance-an-accidental-number/">An Accidental Number</a></li><li><a href="/book/romance-the-kolkata-bookshop/">The Kolkata Bookshop</a></li><li><a href="/book/romance-novel-the-whole-year-round/">The Whole Year Round</a></li><li><a href="/book/business-the-reference-call/">The Reference Call</a></li><li><a href="/book/business-notice-period/">Notice Period</a></li><li><a href="/book/business-the-last-all-hands/">The Last All-Hands</a></li><li><a href="/book/business-the-office-dog/">The Office Dog</a></li><li><a href="/book/business-the-exit-interview/">The Exit Interview</a></li><li><a href="/book/business-the-pivot-call/">The Pivot Call</a></li><li><a href="/book/business-the-first-hire/">The First Hire</a></li><li><a href="/book/business-the-retainer/">The Retainer</a></li><li><a href="/book/business-the-acquisition-offer/">The Acquisition Offer</a></li><li><a href="/book/business-the-intern-problem/">The Intern Problem</a></li><li><a href="/book/business-novel-the-second-desk/">The Second Desk</a></li><li><a href="/book/mystery-the-clock-winder-of-fort-kochi/">The Clock Winder of Fort Kochi</a></li><li><a href="/book/mystery-a-letter-for-miss-dsouza/">A Letter for Miss D&#x27;Souza</a></li><li><a href="/book/mystery-the-tea-auction-theft/">The Tea Auction Theft</a></li><li><a href="/book/mystery-seven-steps-to-dzongri/">Seven Steps to Dzongri</a></li><li><a href="/book/mystery-the-quiet-inspector-of-lucknow/">The Quiet Inspector of Lucknow</a></li><li><a href="/book/mystery-night-ferry-to-port-blair/">Night Ferry to Port Blair</a></li><li><a href="/book/mystery-the-stepwell-cipher/">The Stepwell Cipher</a></li><li><a href="/book/mystery-the-keepers-missing-page/">The Keeper&#x27;s Missing Page</a></li><li><a href="/book/mystery-the-vanishing-painter/">The Vanishing Painter</a></li><li><a href="/book/mystery-the-inheritance-map/">The Inheritance Map</a></li><li><a href="/book/mystery-the-witness-tree/">The Witness Tree</a></li><li><a href="/book/mystery-novel-the-postmaster-of-ahmedabad/">The Postmaster of Ahmedabad</a></li></ul><h2>From the library</h2><p><strong><a href="/book/tuesday-tiffin/">The Tuesday Tiffin Club</a></strong>: Five strangers on the fourth floor of a Pune software office swap lunch boxes every Tuesday. By the third week they are swapping secrets too.</p><p><strong><a href="/book/monsoon-platform/">Monsoon at Platform Nine</a></strong>: Two commuters, one delayed local train, and a shared umbrella that neither of them can afford to return.</p><p><strong><a href="/book/sixth-floor/">The Sixth Floor Gamble</a></strong>: A bootstrapped founder has ninety days of cash, one impossible client, and a board that wants a miracle by quarter-end.</p><p><strong><a href="/book/river-kept/">What the River Kept</a></strong>: After her father&#x27;s death, Lakshmi returns to a Kerala village to scatter his ashes and finds the river has been keeping things for her.</p><p><strong><a href="/book/last-lighthouse/">The Last Lighthouse of Kanyakumari</a></strong>: A marine archaeologist returns to a decommissioned lighthouse to learn why three ships vanished in its final year of operation.</p><p><strong><a href="/book/silent-city/">Letters from a Silent City</a></strong>: In 1946 Shimla, a postal clerk inherits a sack of undelivered letters, all addressed to a street that burned down in 1932.</p><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></div></main>
-<footer><div class="wrap">STORYVERSE &middot; original stories to read and listen to &middot; your progress and favourites are saved in this browser &middot; <a href="/about/" style="text-decoration:underline">About</a> &middot; <a href="/contact/" style="text-decoration:underline">Contact</a> &middot; <a href="#/privacy" style="text-decoration:underline">Privacy</a> &middot; <a href="#/terms" style="text-decoration:underline">Terms</a> &middot; <a href="#/blog" style="text-decoration:underline">Blog</a> &middot; <a href="#/admin" style="text-decoration:underline">Admin</a></div></footer>
-<button class="bt fab" id="sgBtn" aria-label="Open the story guide" aria-expanded="false">✨ Story guide</button>
+<footer><div class="wrap">STORYVERSE &middot; original stories to read and listen to &middot; your progress and favourites are saved in this browser &middot; <a href="/about/" style="text-decoration:underline">About</a> &middot; <a href="/contact/" style="text-decoration:underline">Contact</a> &middot; <a href="#/privacy" style="text-decoration:underline">Privacy</a> &middot; <a href="#/terms" style="text-decoration:underline">Terms</a> &middot; <a href="#/blog" style="text-decoration:underline">Blog</a> &middot; <a href="#/admin" style="text-decoration:underline">Admin</a> &middot; <a href="#/uploads" style="text-decoration:underline">Files</a></div></footer>
+<button class="bt fab" id="sgBtn" aria-label="Open the story guide" aria-expanded="false">✨ Find my next read</button>
 <div class="cd sgp" id="sgP" role="dialog" aria-label="Story guide"><div class="sgh"><b>Story guide</b><button class="bt soft" id="sgX" aria-label="Close" style="padding:6px 12px">✕</button></div>
 <div class="sgm" id="sgM" aria-live="polite"></div>
 <div class="qr"><button class="bt soft" data-q="Surprise me">Surprise me</button><button class="bt soft" data-q="Something sad and healing">Sad and healing</button><button class="bt soft" data-q="Make me laugh">Make me laugh</button><button class="bt soft" data-q="Scroll to the shelf">Scroll to shelf</button></div>
@@ -172,6 +225,18 @@ textarea.in{resize:vertical;line-height:1.5}
 <div class="sgn">Suggestions run in your browser. Nothing is sent anywhere unless the site owner connects an AI service.</div></div>
 <div class="mbg" id="mbg"><div class="cd mbx" id="mbx"></div></div>
 <div class="toast" id="toast"></div>
+<div class="share-overlay" id="shareOv" onclick="closeShare()"></div>
+<div class="share-sheet cd" id="shareSheet">
+  <h3>Share this story</h3>
+  <div class="share-row">
+    <a id="shWa" href="#" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
+    <a id="shIg" href="#" target="_blank" rel="noopener"><span>📸</span>Instagram</a>
+    <a id="shTw" href="#" target="_blank" rel="noopener"><span>🐦</span>Twitter/X</a>
+    <button id="shCopyBtn" onclick="shCopy()"><canvas id="shCopyCanvas" height="104"></canvas></button>
+    <button onclick="shNative()"><span>↗</span>More</button>
+  </div>
+  <button onclick="closeShare()" class="bt soft" style="align-self:center;margin-top:4px">Close</button>
+</div>
 
 <script>
 /* ============ YOUR SETTINGS (edit these) ============ */
@@ -179,7 +244,7 @@ const SITE_NAME="STORYVERSE";
 const CONTACT_EMAIL="nodebridgelabs@gmail.com";  /* shown in the Privacy Policy and Terms */
 const SUPABASE_URL="https://cxgtcopwwmjvcxqiojhc.supabase.co";                      /* for example https://abcdxyz.supabase.co . Leave empty for browser-only demo mode. */
 const SUPABASE_ANON_KEY="sb_publishable_8Oewc7trR1ofL0JNQmNe_Q_b6iqxXPb";                 /* the public "anon" key from Supabase. NEVER the service_role key. */
-const CLOUD=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SUPABASE_URL)&&SUPABASE_ANON_KEY.length>20;
+const CLOUD=false; /* password-only admin login for demo; set back to Supabase check for production */
 const BUILTIN_CATS=["casual","romance","mature","business","sad","mystery"];
 
 /* ============ THEMES (one per mood) ============ */
@@ -269,7 +334,7 @@ function C(b){return hasCat(b.cat)?CATS[b.cat]:(CATS.casual||Object.values(CATS)
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
 
 /* ============ PIECES ============ */
-function shelfBook(b){return `<a class="bk" style="${tvars(C(b).t)}" href="#/book/${b.id}" aria-label="${esc(b.title)}"><div class="f"><i>${b.g||C(b).g}</i>${esc(b.title)}</div><div class="s"></div><span class="bkname">${C(b).n}</span></a>`}
+function shelfBook(b){return `<a class="bk" style="${tvars(C(b).t)}" href="#/book/${b.id}" aria-label="${esc(b.title)}"><div class="bk-book"><div class="f"><i>${b.g||C(b).g}</i>${esc(b.title)}</div><div class="s"></div></div><span class="bkname">${esc(b.title)}</span></a>`}
 function card(b){return `<a class="cd bcard" style="${tvars(C(b).t)}" href="#/book/${b.id}"><div class="mcv">${b.g||C(b).g}</div><div><h3>${esc(b.title)}</h3><div class="meta">${esc(b.author)}</div><div class="meta" style="margin:4px 0 8px">${b.ch.length} chapters · ${b.status}</div><span class="ch">${C(b).n}</span></div></a>`}
 function catBar(active){$("cats").innerHTML=`<a href="#/home" class="${active==="home"?"on":""}">All</a>`+Object.entries(CATS).map(([k,c])=>`<a href="#/cat/${k}" class="${active===k?"on":""}">${c.g} ${c.n}</a>`).join("")}
 
@@ -286,9 +351,10 @@ function vHome(){
       <div class="acts"><a class="bt" href="#/read/${f.id}/1">Read now</a><a class="bt soft" href="#/book/${f.id}">Details</a></div></div>
     <div class="stage" id="stage"><div class="tilt" id="tilt" style="${tvars(C(f).t)}"><div class="base"></div><div class="orb"></div><div class="orb b"></div><div class="gl">${f.g}</div><div class="tt">${esc(f.title)}</div><div class="au">STORYVERSE ORIGINAL</div></div></div>
   </div>
-  <section class="blk"><div class="sh"><h2>Pick your mood</h2></div><p class="sub">Tap a floating tile. The whole site changes colour to match the mood.</p>
-    <div class="ringwrap"><div class="ring">${Object.entries(CATS).map(([k,c],i)=>`<a class="face" style="${tvars(c.t)};background:${(TH[c.t]||TH.candy).a1};transform:rotateY(${i*(360/NC)}deg) translateZ(${RAD}px)" href="#/cat/${k}"><i>${c.g}</i>${c.n}</a>`).join("")}</div></div></section>
-  <section class="blk"><div class="sh"><h2>On the shelf</h2></div><p class="sub">Every book is a little 3D object. Hover or tap to turn it toward you.</p>
+  <section class="blk"><div class="sh"><h2>What are you in the mood for?</h2></div><p class="sub">Choose a mood. Find a story that speaks to it.</p>
+    <div class="ringwrap"><div class="ring">${Object.entries(CATS).map(([k,c],i)=>`<a class="face" style="${tvars(c.t)};background:${(TH[c.t]||TH.candy).a1};transform:rotateY(${i*(360/NC)}deg) translateZ(${RAD}px)" href="#/cat/${k}"><i>${c.g}</i>${c.n}</a>`).join("")}</div></div>
+    <button class="bt fab-inline" id="sgBtn" aria-label="Open the story guide" aria-expanded="false" onclick="document.getElementById('sgP').classList.toggle('on')">✨ Find my next read</button></section>
+  <section class="blk"><div class="sh"><h2>On the shelf</h2></div><p class="sub">Take a closer look. Your next read is waiting on the shelf.</p>
     <div class="shelfwrap"><div class="shelf">${BOOKS.map(shelfBook).join("")}</div></div></section>
   <section class="blk"><div class="sh"><h2>All stories</h2></div><div class="grid">${BOOKS.map(card).join("")}</div>
     <div class="cd note">More chapters and more novels in each category are added in stages. This build has ${BOOKS.length} stories and ${BOOKS.reduce((a,b)=>a+b.ch.length,0)} sample chapters, all original.</div></section></div>`}
@@ -324,7 +390,9 @@ function vRead(id,n){
   if((b.cat==="mature")&&!LS("svc_18",false))return gate("mature");
   const i=Math.min(b.ch.length-1,Math.max(0,(+n||1)-1)),c=b.ch[i];TT.book=id;TT.chi=i;
   return `<div class="wrap"><div class="rd">
-  <div class="cd tools"><a class="bt soft" href="#/book/${id}">☰ Contents</a><button class="bt soft" onclick="fsz(-1)">A−</button><button class="bt soft" onclick="fsz(1)">A+</button><button class="bt alt" onclick="toggleFav('${id}',true)">${favs.includes(id)?"♥ Saved":"♡ Save"}</button><button class="bt" onclick="ttsOpen()">🔊 Listen</button>${b.cat!=="mature"?`<a class="bt" href="/book/${id}/hi/" style="background:#4E6BE8;font-size:.78rem;padding:8px 12px">🇮🇳 हिंदी</a>`:""}</div>${ttsPanel(c)}
+  <div class="cd tools"><a class="bt soft" href="#/book/${id}">☰ Contents</a><button class="bt alt" onclick="toggleFav('${id}',true)">${favs.includes(id)?"♥ Saved":"♡ Save"}</button><button class="bt" onclick="ttsOpen()">🔊 Listen</button><button class="share-btn" onclick="openShare('${esc(b.title)}','${id}',${i+1})">↗ Share</button>${b.cat!=="mature"?`<a class="bt" href="/book/${id}/hi/" style="background:#4E6BE8;font-size:.78rem;padding:8px 12px">🇮🇳 हिंदी</a>`:""}</div>
+  <div class="cd fslider-wrap"><label>Font size</label><input type="range" min="15" max="28" value="${fs}" oninput="fsSet(+this.value)" aria-label="Font size"><span id="fsVal">${fs}px</span></div>
+  ${ttsPanel(c)}
   <article class="cd rbody" style="font-size:${fs}px;line-height:1.85"><div class="cn">${esc(b.title)} · Chapter ${i+1} of ${b.ch.length}</div><h1>${esc(c.t)}</h1>${c.x.split(/\n+/).map(p=>`<p class="para">${esc(p)}</p>`).join("")}</article>
   <div class="rnav">${i>0?`<a class="bt soft" href="#/read/${id}/${i}">← ${esc(b.ch[i-1].t)}</a>`:`<a class="bt soft" href="#/book/${id}">← Book</a>`}
   ${i<b.ch.length-1?`<a class="bt" href="#/read/${id}/${i+2}">${esc(b.ch[i+1].t)} →</a>`:`<a class="bt soft" href="#/cat/${b.cat}">More in ${C(b).n} →</a>`}</div></div></div>`}
@@ -338,7 +406,10 @@ function v404(){return `<div class="wrap"><section class="blk"><div class="cd mb
 
 /* ============ ACTIONS ============ */
 function toggleFav(id,keep){const i=favs.indexOf(id);i>=0?favs.splice(i,1):favs.push(id);SV("svc_favs",favs);toast(i>=0?"Removed from library":"Saved to library ♥");const y=scrollY;route();if(keep)scrollTo(0,y)}
-function fsz(d){fs=Math.min(28,Math.max(15,fs+d));SV("svc_fs",fs);const y=scrollY;route();scrollTo(0,y)}
+function fsz(d){fs=Math.min(28,Math.max(15,fs+d));SV("svc_fs",fs);
+  const a=document.querySelector(".rbody");if(a)a.style.fontSize=fs+"px";
+  const lbl=$("fsVal");if(lbl)lbl.textContent=fs+"px";
+  const sl=document.querySelector(".fslider-wrap input");if(sl)sl.value=fs}
 function onScroll(){const h=document.documentElement,m=location.hash.match(/#\/read\/([\w-]+)\/(\d+)/),f=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
  $("prog").style.width=m?(f*100)+"%":"0";if(m&&f>.03){prog[m[1]]={ch:+m[2],frac:+f.toFixed(3)};SV("svc_prog",prog)}}
 function bindTilt(){const s=$("stage"),t=$("tilt");if(!s||!t)return;
@@ -352,7 +423,7 @@ const RL={};
 function rl(key,max,ms){const n=Date.now(),a=(RL[key]=(RL[key]||[]).filter(t=>n-t<ms));if(a.length>=max)return Math.ceil((ms-(n-a[0]))/1000);a.push(n);return 0}
 /* SHA-256 of the admin password. Make your own with:  python3 -c "import hashlib;print(hashlib.sha256(b'your long passphrase').hexdigest())"
    This is still a browser-only check. Real admin protection needs a server login (Supabase). */
-const ADMIN_SHA256="240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+const ADMIN_SHA256="54eba2af23e6741a3aa7e26993e45406851e00a60feec59d253f04103bb09605";
 let loginBusy=false;
 const THN={candy:"Candy (playful)",lav:"Lavender (romantic)",nocturne:"Nocturne (dark, bold)",forest:"Forest (rich, elegant)",mint:"Mint (calm)"};
 let adminOK=false,D=null;
@@ -388,6 +459,7 @@ function vAdmin(){
   ${BOOKS.map(b=>`<div class="cd arow" style="${tvars(C(b).t)}"><span class="mcv" style="width:44px;height:60px;font-size:1.2rem;border-radius:12px">${b.g||C(b).g}</span>
     <span class="g">${esc(b.title)}<div class="meta">${esc(C(b).n)} · ${b.ch.length} chapter${b.ch.length===1?"":"s"}${b.featured?" · featured":""}${b.published===false?" · draft":""}</div></span>
     <a class="bt soft" href="#/book/${b.id}">View</a><button class="bt soft" onclick="editBook('${b.id}')">Edit</button><button class="bt alt" onclick="delBook('${b.id}')">Delete</button></div>`).join("")||`<p class="sub">No books yet.</p>`}
+  ${vAdminUploads()}
   <h2 style="font-size:1.25rem;margin:30px 0 4px">Categories</h2>
   ${Object.entries(CATS).map(([k,c])=>`<div class="cd arow" style="${tvars(c.t)}"><span class="mcv" style="width:40px;height:40px;font-size:1.1rem;border-radius:50%">${esc(c.g)}</span>
     <span class="g">${esc(c.n)}<div class="meta">${esc(THN[c.t]||c.t)} · ${BOOKS.filter(b=>b.cat===k).length} book(s)</div></span>
@@ -414,8 +486,15 @@ function vEditor(){
   <label class="lbl">Short description</label><textarea class="in" rows="3" oninput="D.desc=this.value">${esc(D.desc)}</textarea>
   <label class="switch"><input type="checkbox" ${D.featured?"checked":""} onchange="D.featured=this.checked"> Feature this book on the home page</label>
   <label class="switch"><input type="checkbox" ${D.published!==false?"checked":""} onchange="D.published=this.checked"> Published (visible to everyone)</label>
-  <div class="cd note" style="margin-top:0">Quick import: choose a .txt file where each chapter starts with a line like <b>Chapter 1: Title</b>, and the chapters fill in below.
-    <input type="file" accept=".txt" onchange="loadTxt(this)" style="display:block;margin-top:8px"></div>
+  <div class="cd note" style="margin-top:0">
+    <b>📄 Import chapters from a file</b><br>
+    <span style="font-size:.85rem;opacity:.8">TXT file: each chapter should start with a line like <b>Chapter 1: Title</b>. PDF: title, author &amp; chapters are auto-detected.</span>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+      <label class="bt soft" style="cursor:pointer;font-size:.82rem;padding:9px 16px">📝 Import .txt <input type="file" accept=".txt" onchange="loadTxt(this)" style="display:none"></label>
+      <label class="bt soft" style="cursor:pointer;font-size:.82rem;padding:9px 16px" id="pdfLbl">📄 Import PDF <input type="file" accept=".pdf" onchange="loadPdf(this)" style="display:none"></label>
+    </div>
+    <div id="pdfStatus" style="margin-top:8px;font-size:.82rem;display:none"></div>
+  </div>
   <h2 style="font-size:1.2rem;margin:18px 0 4px">Chapters</h2>${D.ch.map(chEd).join("")}
   <button class="bt soft" onclick="addCh()">+ Add chapter</button>
   <div class="acts"><button class="bt" onclick="saveBook()">Save book</button><button class="bt soft" onclick="D=null;route()">Cancel</button></div></div></section></div>`}
@@ -436,8 +515,55 @@ function newBook(){D={isNew:true,title:"",author:"",cat:CATS.casual?"casual":Obj
 function editBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;D=JSON.parse(JSON.stringify(b));D.isNew=false;D.origId=id;route();applyTheme(C(D).t)}
 function addCh(){D.ch.push({t:"Chapter "+(D.ch.length+1),x:"",a:""});const y=scrollY;route();applyTheme(CATS[D.cat].t);scrollTo(0,y)}
 function rmCh(i){if(D.ch.length<2){toast("A book needs at least one chapter");return}D.ch.splice(i,1);const y=scrollY;route();applyTheme(CATS[D.cat].t);scrollTo(0,y)}
-function loadTxt(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>2000000){toast("That file is too large (2 MB maximum)");inp.value="";return}const r=new FileReader();r.onload=()=>{const ch=splitChapters(r.result);
+function loadTxt(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>20000000){toast("That file is too large (20 MB maximum)");inp.value="";return}const r=new FileReader();r.onload=()=>{const ch=splitChapters(r.result);
   if(!ch.length){toast("No text found in that file");return}D.ch=ch;if(!D.title)D.title=f.name.replace(/\.txt$/i,"");toast(ch.length+" chapter(s) imported");route();applyTheme(CATS[D.cat].t)};r.readAsText(f)}
+
+async function loadPdf(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;
+  if(f.size>20000000){toast("PDF too large (20 MB max)");inp.value="";return}
+  const st=$("pdfStatus");if(st){st.style.display="block";st.textContent="⏳ Reading PDF…"}
+  try{
+    // Load PDF.js from CDN if not already loaded
+    if(!window.pdfjsLib){
+      await new Promise((res,rej)=>{const s=document.createElement("script");
+        s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+        s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+      pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+    const ab=await f.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:ab}).promise;
+    let fullText="";
+    if(st)st.textContent="⏳ Extracting text (page 1/"+pdf.numPages+")…";
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i);
+      const tc=await pg.getTextContent();
+      fullText+=tc.items.map(it=>it.str).join(" ")+"\n";
+      if(st)st.textContent="⏳ Page "+i+"/"+pdf.numPages+"…";
+    }
+    // Auto-detect title: first non-empty line or filename
+    const lines=fullText.split("\n").map(l=>l.trim()).filter(Boolean);
+    let detectedTitle="";let detectedAuthor="";
+    // Try first 5 lines for title/author
+    for(let i=0;i<Math.min(5,lines.length);i++){
+      const l=lines[i];
+      if(!detectedTitle&&l.length>2&&l.length<80&&!/^(chapter|अध्याय|\d+\.)/i.test(l))detectedTitle=l;
+      else if(!detectedAuthor&&/^(by |author:|लेखक)/i.test(l))detectedAuthor=l.replace(/^(by |author:|लेखक:?\s*)/i,"").trim();
+    }
+    if(!detectedTitle)detectedTitle=f.name.replace(/\.pdf$/i,"");
+    // Split into chapters
+    const ch=splitChapters(fullText);
+    if(!ch.length){toast("No text found in PDF");if(st)st.style.display="none";return}
+    if(!D.title)D.title=detectedTitle;
+    if(!D.author&&detectedAuthor)D.author=detectedAuthor;
+    D.ch=ch;
+    if(st){st.textContent="✅ "+ch.length+" chapter(s) imported! Check title & author above, choose category, then Save.";st.style.color="var(--a1)"}
+    toast(ch.length+" chapter(s) imported from PDF");
+    route();applyTheme(CATS[D.cat].t);
+    // Re-show status after route re-render
+    setTimeout(()=>{const s2=$("pdfStatus");if(s2){s2.style.display="block";s2.textContent="✅ "+ch.length+" chapter(s) imported! Review title, author & category, then Save.";s2.style.color="var(--a1)"}},100);
+  }catch(e){console.error(e);toast("Could not read PDF — try a text file instead");if(st){st.style.display="none"}}
+  inp.value="";
+}
 function saveBook(){
   {const w=rl("save",15,60000);if(w){toast("Slow down: wait "+w+" seconds");return}if(D.isNew&&BOOKS.length>=300){toast("Library limit reached (300 books)");return}}
   if(!D.title.trim()){toast("Add a title first");return}
@@ -547,6 +673,7 @@ function ttsPanel(c){
   <button class="bt" id="ttsPlay" onclick="ttsPlay()">▶ Play</button>
   <button class="bt soft" onclick="ttsPause()" id="ttsPauseBtn">⏸ Pause</button>
   <button class="bt soft" onclick="ttsStop()">⏹ Stop</button></div>
+  <canvas id="ttsWave" height="96" aria-hidden="true"></canvas>
   <div class="st" id="ttsSt" role="status"></div>
   ${c.a&&safeUrl(c.a)?"<div class=\"lbl\" style=\"margin-top:14px\">Recorded narration</div><audio controls preload=\"none\" src=\""+esc(safeUrl(c.a))+"\"></audio>":""}</div>`}
 function ttsSt(m){const e=$("ttsSt");if(e)e.textContent=m||""}
@@ -568,7 +695,12 @@ async function ttsSpeak(){
       body:JSON.stringify({text:it.s,voice:TT.cfg.voice,speed:TT.cfg.rate})
     });
     if(gen!==TT.gen||!TT.on)return;
-    if(!resp.ok){ttsSt("Voice error — skipping.");TT.i++;setTimeout(()=>ttsSpeak(),300);return}
+    if(!resp.ok){
+      let errMsg="Voice unavailable";
+      try{const e=await resp.json();errMsg=e.error||errMsg}catch(_){}
+      if(resp.status===401||resp.status===500)ttsSt("⚠ TTS API key not set. Ask admin to add OPENAI_API_KEY in Netlify.");
+      else ttsSt("Voice error ("+resp.status+") — skipping paragraph.");
+      TT.i++;setTimeout(()=>ttsSpeak(),400);return}
     const data=await resp.json();
     if(gen!==TT.gen||!TT.on)return;
     const bytes=Uint8Array.from(atob(data.audioContent),c=>c.charCodeAt(0));
@@ -731,12 +863,13 @@ async function sgAsk(msg){
       if(act&&act.type==="scroll"&&SCROLLS.hasOwnProperty(act.target)){const sel=SCROLLS[act.target];if(sel&&document.querySelector(sel))document.querySelector(sel).scrollIntoView({behavior:"smooth"});else if(!sel)scrollTo({top:act.target==="top"?0:document.body.scrollHeight,behavior:"smooth"})}
       return}catch(e){/* fall back to built-in suggestions */}}
   const r=sgLocal(msg);sgAdd("b",r.text,r.links)}
-(function(){const btn=$("sgBtn"),p=$("sgP"),f=$("sgF");if(!btn||!p||!f)return;
-  const toggle=on=>{p.classList.toggle("on",on);btn.setAttribute("aria-expanded",p.classList.contains("on")?"true":"false");if(p.classList.contains("on")){if(!$("sgM").children.length)sgAdd("b","Hi! Tell me how you feel and I will suggest a story, or ask me to open a page or scroll somewhere.");$("sgI").focus()}};
-  btn.addEventListener("click",()=>toggle());$("sgX").addEventListener("click",()=>toggle(false));
-  f.addEventListener("submit",e=>{e.preventDefault();const i=$("sgI"),v=i.value;i.value="";sgAsk(v)});
-  document.querySelectorAll(".qr button").forEach(b=>b.addEventListener("click",()=>sgAsk(b.dataset.q)));
-  addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)})})();
+function sgToggle(on){const p=$("sgP"),btn=$("sgBtn");if(!p)return;p.classList.toggle("on",on===undefined?!p.classList.contains("on"):on);if(btn)btn.setAttribute("aria-expanded",p.classList.contains("on")?"true":"false");if(p.classList.contains("on")){if(!$("sgM").children.length)sgAdd("b","Hi! Tell me how you feel and I will suggest a story, or ask me to open a page or scroll somewhere.");const i=$("sgI");if(i)i.focus()}}
+document.addEventListener("click",e=>{
+  if(e.target.id==="sgBtn"||e.target.closest("#sgBtn"))sgToggle();
+  if(e.target.id==="sgX"||e.target.closest("#sgX"))sgToggle(false);
+  const qb=e.target.closest(".qr button");if(qb)sgAsk(qb.dataset.q)});
+document.addEventListener("submit",e=>{if(e.target.id==="sgF"){e.preventDefault();const i=$("sgI"),v=i.value.trim();if(v){i.value="";sgAsk(v)}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sgToggle(false)});
 
 /* ============ SEO (per-route meta + structured data) ============ */
 function setMeta(sel,attr,val){let e=document.querySelector(sel);if(!e){e=document.createElement("meta");const m=sel.match(/\[([\w:]+)="([^"]+)"\]/);if(m)e.setAttribute(m[1],m[2]);document.head.appendChild(e)}e.setAttribute(attr,val)}
@@ -770,12 +903,298 @@ function route(){
   else if(v==="blog"){act="";h=s[1]?vPost(s[1]):vBlog()}
   else if(v==="search"){act="";h=vSearch(safeDec(s.slice(1).join("/")).slice(0,80))}
   else if(v==="library"){act="";h=vLibrary()}
+  else if(v==="uploads"){act="";h=vUploads()}
   else h=v404();
   if(cloudLoading&&["home","cat","book","read","search"].includes(v))h=LOADING;
   applyTheme(theme);catBar(act);$("app").innerHTML=h;
   if(v!=="read"||TT.auto)scrollTo({top:0});bindTilt();onScroll();if(v==="read"&&TT.auto){TT.auto=false;ttsOpen(true)}if(pendScroll){const q=pendScroll;pendScroll=null;setTimeout(()=>{const e=document.querySelector(q);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},150)}
+  if(v==="uploads")udbAll().then(uplRenderList).catch(()=>{const el=$("uplList");if(el)el.innerHTML=`<p class="sub">Could not load files.</p>`});
+  if(v==="admin"&&adminOK&&!D){setTimeout(()=>{const el=$("uplAdminList");if(!el)return;udbAll().then(files=>{if(!files.length){el.innerHTML=`<p class="sub">No files yet.</p>`;return}el.innerHTML=files.map(f=>`<div class="upfile"><span class="upfi">${uplIcon(f.mime)}</span><div style="flex:1;min-width:0"><div class="upfn">${esc(f.name)}</div><div class="upfm">${uplSize(f.size)}</div></div><div class="upfdl"><button class="bt soft" style="padding:6px 10px;font-size:.75rem" onclick="uplDownload(${f.id})">↓</button><button class="bt alt" style="padding:6px 10px;font-size:.75rem" onclick="uplDelete(${f.id},'${esc(f.name)}')">✕</button></div></div>`).join("")}).catch(()=>{el.innerHTML=`<p class="sub">Storage unavailable.</p>`})},100)}
   seoRoute(v,s);
 }
+/* ============ DARK MODE ============ */
+let darkMode=LS("svc_dark",false);
+function applyDark(){
+  const dm=document.documentElement;
+  const btn=$("dmBtn");
+  if(darkMode){
+    dm.setAttribute("data-dm","1");
+    // Override CSS vars with nocturne palette
+    dm.style.setProperty("--bg","#1B1925");
+    dm.style.setProperty("--cd","#232133");
+    dm.style.setProperty("--lo","#0b0a11");
+    dm.style.setProperty("--hi","#302d44");
+    dm.style.setProperty("--a1","#F32E35");
+    dm.style.setProperty("--a1d","#a8161c");
+    dm.style.setProperty("--a1l","#f96f74");
+    dm.style.setProperty("--a2","#4E50DE");
+    dm.style.setProperty("--a2d","#2b2d9e");
+    dm.style.setProperty("--a2l","#8082eb");
+    dm.style.setProperty("--tx","#F4F1FA");
+    if(btn){btn.textContent="☀️";btn.title="Switch to light mode"}
+  } else {
+    dm.removeAttribute("data-dm");
+    // Restore to current theme — just remove overrides
+    dm.style.removeProperty("--bg");dm.style.removeProperty("--cd");
+    dm.style.removeProperty("--lo");dm.style.removeProperty("--hi");
+    dm.style.removeProperty("--a1");dm.style.removeProperty("--a1d");dm.style.removeProperty("--a1l");
+    dm.style.removeProperty("--a2");dm.style.removeProperty("--a2d");dm.style.removeProperty("--a2l");
+    dm.style.removeProperty("--tx");
+    if(btn){btn.textContent="🌙";btn.title="Switch to dark mode"}
+  }
+}
+function toggleDark(){darkMode=!darkMode;SV("svc_dark",darkMode);applyDark();toast(darkMode?"Dark mode on 🌙":"Light mode on ☀️")}
+applyDark();
+
+/* ============ FONT SIZE SLIDER ============ */
+function fsSet(v){fs=Math.min(28,Math.max(15,v));SV("svc_fs",fs);
+  const a=document.querySelector(".rbody");if(a)a.style.fontSize=fs+"px";
+  const lbl=$("fsVal");if(lbl)lbl.textContent=fs+"px";
+  const sl=document.querySelector(".fslider-wrap input");if(sl)sl.value=fs}
+
+/* ============ SHARE ============ */
+let _shareUrl="",_shareTitle="";
+function openShare(title,id,ch){
+  _shareTitle=title;
+  _shareUrl=`${location.origin}${location.pathname}#/read/${id}/${ch}`;
+  const wa=`https://wa.me/?text=${encodeURIComponent(title+" — read it on STORYVERSE\n"+_shareUrl)}`;
+  const tw=`https://twitter.com/intent/tweet?text=${encodeURIComponent("Reading '"+title+"' on STORYVERSE 📖")}&url=${encodeURIComponent(_shareUrl)}`;
+  const ig="https://www.instagram.com/"; // Instagram doesn't support direct link share
+  $("shWa").href=wa;$("shTw").href=tw;$("shIg").href=ig;
+  $("shareSheet").classList.add("on");$("shareOv").classList.add("on");
+  document.body.style.overflow="hidden";
+}
+function closeShare(){
+  $("shareSheet").classList.remove("on");$("shareOv").classList.remove("on");
+  document.body.style.overflow="";
+}
+function shCopy(){
+  try{navigator.clipboard.writeText(_shareUrl).then(()=>toast("Link copied! 🔗")).catch(()=>fallbackCopy())}
+  catch(e){fallbackCopy()}
+  closeShare();
+}
+function fallbackCopy(){const ta=document.createElement("textarea");ta.value=_shareUrl;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Link copied! 🔗")}
+function shNative(){
+  if(navigator.share){navigator.share({title:_shareTitle,text:"Read '"+_shareTitle+"' on STORYVERSE",url:_shareUrl}).catch(()=>{})}
+  else shCopy();
+  closeShare();
+}
+
+/* ============ PUSH NOTIFICATIONS (browser) ============ */
+let notifOn=LS("svc_notif",false);
+function applyNotifBtn(){
+  const btn=$("notifBtn");if(!btn)return;
+  btn.setAttribute("data-on",notifOn?"1":"0");
+  btn.title=notifOn?"Notifications on — tap to turn off":"Get weekly story alerts";
+}
+async function toggleNotif(){
+  if(!("Notification" in window)){toast("Your browser doesn't support notifications");return}
+  if(notifOn){notifOn=false;SV("svc_notif",false);applyNotifBtn();toast("Notifications off");return}
+  if(Notification.permission==="denied"){toast("Please allow notifications in browser settings");return}
+  const perm=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+  if(perm==="granted"){
+    notifOn=true;SV("svc_notif",true);applyNotifBtn();
+    toast("Notifications on 🔔 You'll hear about new stories!");
+    // Show a sample notification so user sees it works
+    setTimeout(()=>new Notification("STORYVERSE 📖",{body:"Weekly story alerts are on. We'll let you know when something new drops.",icon:"/favicon.png"}),800);
+  } else toast("Notifications blocked — allow them in browser settings")
+}
+applyNotifBtn();
+
+/* ============ VOICE WAVEFORM ANIMATION ============ */
+const WV={raf:null,phase:0,active:false};
+function waveStart(){
+  const cv=$("ttsWave");if(!cv)return;
+  cv.classList.add("on");
+  WV.active=true;
+  const W=cv.offsetWidth||300,H=cv.offsetHeight||48;
+  cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;
+  const ctx=cv.getContext("2d");
+  ctx.scale(devicePixelRatio,devicePixelRatio);
+  const BARS=28,GAP=3,BW=(W-(BARS-1)*GAP)/BARS;
+  const col=getComputedStyle(document.documentElement).getPropertyValue("--a1").trim()||"#4E6BE8";
+  function draw(){
+    if(!WV.active)return;
+    WV.phase+=0.07;
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<BARS;i++){
+      const t=WV.phase+i*0.38;
+      const env=0.55+0.45*Math.sin(t*0.6+1.2);
+      const h=Math.max(4,(H*0.18)+(H*0.68)*Math.abs(Math.sin(t)*env));
+      const x=i*(BW+GAP),y=(H-h)/2;
+      const r=Math.min(BW/2,h/2,6);
+      ctx.beginPath();
+      ctx.roundRect?ctx.roundRect(x,y,BW,h,r):ctx.rect(x,y,BW,h);
+      // Glow gradient
+      const g=ctx.createLinearGradient(0,y,0,y+h);
+      g.addColorStop(0,col+"cc");g.addColorStop(0.5,col);g.addColorStop(1,col+"66");
+      ctx.fillStyle=g;ctx.fill();
+    }
+    WV.raf=requestAnimationFrame(draw);
+  }
+  cancelAnimationFrame(WV.raf);draw();
+}
+function waveStop(){
+  WV.active=false;cancelAnimationFrame(WV.raf);
+  const cv=$("ttsWave");if(cv){cv.classList.remove("on");const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);}
+}
+// Hook into ttsPlay/ttsStop
+const _origTtsPlay=ttsPlay;
+ttsPlay=function(){_origTtsPlay.apply(this,arguments);setTimeout(()=>{if(TT.on)waveStart()},200)};
+const _origTtsStop=ttsStop;
+ttsStop=function(){_origTtsStop.apply(this,arguments);waveStop()};
+const _origTtsPause=ttsPause;
+ttsPause=function(){_origTtsPause.apply(this,arguments);if(!TT.on)waveStop();else waveStart()};
+
+/* ============ LIQUID COPY ANIMATION ============ */
+const LC={raf:null,state:"idle",prog:0,dpr:1};
+function lcInit(){
+  const cv=$("shCopyCanvas");if(!cv)return;
+  LC.dpr=devicePixelRatio||1;
+  const W=cv.offsetWidth||200,H=52;
+  cv.width=W*LC.dpr;cv.height=H*LC.dpr;
+  const ctx=cv.getContext("2d");ctx.scale(LC.dpr,LC.dpr);
+  LC.W=W;LC.H=H;LC.ctx=ctx;
+  lcDraw(0,"idle");
+}
+function lcDraw(prog,state){
+  const cv=$("shCopyCanvas");if(!cv||!LC.ctx)return;
+  const ctx=LC.ctx,W=LC.W||200,H=LC.H||52;
+  const st=getComputedStyle(document.documentElement);
+  const bg=st.getPropertyValue("--cd").trim()||"#f0ece6";
+  const lo=st.getPropertyValue("--lo").trim()||"rgba(0,0,0,.12)";
+  const hi=st.getPropertyValue("--hi").trim()||"rgba(255,255,255,.8)";
+  const a1=st.getPropertyValue("--a1").trim()||"#4E6BE8";
+  const tx=st.getPropertyValue("--tx").trim()||"#2a2420";
+  ctx.clearRect(0,0,W,H);
+  // Pill background
+  const r=H/2;
+  if(state==="done"){
+    // Green pill
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,W,H,r):ctx.rect(0,0,W,H);
+    ctx.fillStyle="#22c55e";ctx.fill();
+  } else if(state==="copying"){
+    // Animated fill from left
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,W,H,r):ctx.rect(0,0,W,H);
+    ctx.fillStyle=bg;ctx.fill();
+    // Fill wave
+    const fw=W*prog;
+    ctx.save();
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,W,H,r):ctx.rect(0,0,W,H);ctx.clip();
+    ctx.fillStyle=a1;
+    ctx.fillRect(0,0,fw,H);
+    ctx.restore();
+  } else {
+    // Idle neumorphic pill
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,W,H,r):ctx.rect(0,0,W,H);
+    ctx.fillStyle=bg;ctx.fill();
+    // Shadow
+    ctx.save();ctx.shadowColor=lo;ctx.shadowBlur=8;ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(0,0,W,H,r):ctx.rect(0,0,W,H);ctx.fillStyle=bg;ctx.fill();ctx.restore();
+  }
+  // Icon + text
+  ctx.fillStyle=(state==="copying"&&prog>0.45)||state==="done"?"#fff":tx;
+  ctx.font=`800 13px ${st.getPropertyValue("--sans")||"system-ui,sans-serif"}`;
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  if(state==="done"){ctx.fillText("✓  Copied!",W/2,H/2);}
+  else{ctx.fillText("🔗  Copy link",W/2,H/2);}
+}
+function lcAnimate(){
+  const start=Date.now();
+  LC.state="copying";
+  function step(){
+    const p=Math.min(1,(Date.now()-start)/400);
+    // ease out cubic
+    const e=1-Math.pow(1-p,3);
+    lcDraw(e,"copying");
+    if(p<1){LC.raf=requestAnimationFrame(step);}
+    else{LC.state="done";lcDraw(1,"done");setTimeout(()=>{LC.state="idle";lcDraw(0,"idle")},1800);}
+  }
+  cancelAnimationFrame(LC.raf);step();
+}
+
+// Override shCopy to trigger animation
+const _origShCopy=shCopy;
+shCopy=function(){
+  lcAnimate();
+  // clipboard copy inline (don't close sheet immediately)
+  try{navigator.clipboard.writeText(_shareUrl).catch(()=>fallbackCopy());}catch(e){fallbackCopy();}
+  setTimeout(closeShare,1900);
+};
+
+// Init canvas when share sheet opens
+const _origOpenShare=openShare;
+openShare=function(){
+  _origOpenShare.apply(this,arguments);
+  setTimeout(lcInit,80);
+};
+
+/* ============ FILE UPLOADS (IndexedDB, up to 20 MB per file) ============ */
+const UDB_NAME="svc_uploads",UDB_VER=1,UDB_STORE="files";
+let _udb=null;
+function udbOpen(){return new Promise((res,rej)=>{if(_udb)return res(_udb);const r=indexedDB.open(UDB_NAME,UDB_VER);r.onupgradeneeded=e=>{e.target.result.createObjectStore(UDB_STORE,{keyPath:"id",autoIncrement:true})};r.onsuccess=e=>{_udb=e.target.result;res(_udb)};r.onerror=()=>rej(r.error)})}
+function udbTx(mode){return udbOpen().then(db=>db.transaction(UDB_STORE,mode).objectStore(UDB_STORE))}
+function udbAll(){return udbTx("readonly").then(s=>new Promise((res,rej)=>{const r=s.getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function udbAdd(obj){return udbTx("readwrite").then(s=>new Promise((res,rej)=>{const r=s.add(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function udbDel(id){return udbTx("readwrite").then(s=>new Promise((res,rej)=>{const r=s.delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)}))}
+function udbGet(id){return udbTx("readonly").then(s=>new Promise((res,rej)=>{const r=s.get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+
+const UPL_MAX=20*1024*1024; // 20 MB
+const UPL_TYPES={"application/pdf":"📄","text/plain":"📝","text/markdown":"📝","application/msword":"📃","application/vnd.openxmlformats-officedocument.wordprocessingml.document":"📃","image/png":"🖼️","image/jpeg":"🖼️","image/gif":"🖼️","image/webp":"🖼️"};
+const UPL_EXTS=".pdf,.txt,.md,.doc,.docx,.png,.jpg,.jpeg,.gif,.webp";
+
+function uplIcon(mime){return UPL_TYPES[mime]||"📎"}
+function uplSize(b){return b>=1048576?(b/1048576).toFixed(1)+" MB":b>=1024?(b/1024).toFixed(0)+" KB":b+" B"}
+function uplSafe(name){return name.replace(/[^a-zA-Z0-9._\- ]/g,"_").slice(0,100)}
+
+function vUploads(){
+  return `<div class="wrap"><section class="blk"><div class="sh"><h1 style="font-size:2rem">Shared Files</h1></div>
+  <p class="sub">Files uploaded here are stored in this browser. Download or view them anytime.</p>
+  <div id="uplList" style="margin:18px 0"><p class="sub" id="uplEmpty">Loading…</p></div>
+  </section></div>`;
+}
+
+function uplRenderList(files){
+  const el=$("uplList");if(!el)return;
+  if(!files.length){el.innerHTML=`<p class="sub">No files uploaded yet. <a href="#/admin">Admin can upload files here.</a></p>`;return}
+  el.innerHTML=files.map(f=>`<div class="upfile"><span class="upfi">${uplIcon(f.mime)}</span>
+  <div style="flex:1;min-width:0"><div class="upfn">${esc(f.name)}</div><div class="upfm">${uplSize(f.size)} · ${new Date(f.ts).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</div></div>
+  <div class="upfdl"><button class="bt soft" style="padding:6px 12px;font-size:.78rem" onclick="uplDownload(${f.id})">↓ Download</button></div></div>`).join("");
+}
+
+function uplDownload(id){
+  udbGet(id).then(f=>{if(!f)return toast("File not found");
+    const url=URL.createObjectURL(new Blob([f.data],{type:f.mime}));
+    const a=document.createElement("a");a.href=url;a.download=f.name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    toast("Downloading "+f.name)}).catch(()=>toast("Could not load file"))}
+
+function uplDelete(id,name){
+  if(!confirm("Delete \""+name+"\"?"))return;
+  udbDel(id).then(()=>{toast("Deleted");if(D){}else route()}).catch(()=>toast("Could not delete"))}
+
+function uplHandleFiles(files){
+  const arr=Array.from(files);
+  let done=0;
+  arr.forEach(file=>{
+    if(!Object.keys(UPL_TYPES).includes(file.type)&&!UPL_EXTS.split(",").some(e=>file.name.toLowerCase().endsWith(e.replace(".",".")))){toast("File type not allowed: "+file.name);return}
+    if(file.size>UPL_MAX){toast(file.name+" is too large (max 20 MB)");return}
+    const r=new FileReader();
+    r.onload=e=>{
+      udbAdd({name:uplSafe(file.name),mime:file.type||"application/octet-stream",size:file.size,ts:Date.now(),data:e.target.result})
+      .then(()=>{done++;if(done===arr.length){toast(done+" file(s) uploaded ✓");route()}})
+      .catch(err=>{if(err&&err.name==="QuotaExceededError")toast("Storage full — delete some files first");else toast("Upload failed: "+file.name)})};
+    r.readAsArrayBuffer(file)})}
+
+function vAdminUploads(){
+  return `<h2 style="font-size:1.25rem;margin:28px 0 10px">📂 File uploads</h2>
+  <p class="sub" style="margin-bottom:14px">Upload PDF or text files (up to 20 MB each). Stored in this browser. Visitors can download from <a href="#/uploads">#/uploads</a>.</p>
+  <div class="upzone" id="upzone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="this.classList.remove('drag');uplHandleFiles(event.dataTransfer.files);event.preventDefault()">
+    <input type="file" multiple accept="${UPL_EXTS}" onchange="uplHandleFiles(this.files);this.value=''">
+    <div class="upicon">📁</div><div class="uplabel">Drop files here or tap to browse</div>
+    <div class="upsub">PDF, TXT, DOC, DOCX, images · max 20 MB each</div></div>
+  <div id="uplAdminList" style="margin-top:16px"><p class="sub">Loading…</p></div>`}
+
 addEventListener("hashchange",route);addEventListener("scroll",onScroll,{passive:true});
 route();
 if(CLOUD)cloudInit();
