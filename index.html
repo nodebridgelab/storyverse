@@ -59,7 +59,7 @@ section.blk{padding:34px 0}
 .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
 .sh h2{font-size:1.6rem}.sub{opacity:.75;font-size:.92rem;margin-bottom:18px}
 /* ring carousel */
-.ringwrap{perspective:1000px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ringwrap{perspective:1000px;height:230px;display:flex;align-items:center;justify-content:center;overflow:visible;position:relative;z-index:1}
 .ring{position:relative;width:104px;height:140px;transform-style:preserve-3d;animation:spin 26s linear infinite}
 .ringwrap:hover .ring,.ringwrap:active .ring{animation-play-state:paused}
 @keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(360deg)}}
