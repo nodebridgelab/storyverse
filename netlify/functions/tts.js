@@ -139,16 +139,53 @@ exports.handler = async (event) => {
     const result = await response.json();
 
     // Extract base64 audio from Gemini response
-    const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+    const part = result?.candidates?.[0]?.content?.parts?.[0];
+    const audioData = part?.inlineData?.data;
+    const mimeType = part?.inlineData?.mimeType || "audio/wav";
+
     if (!audioData) {
-      console.error("No audio in Gemini response:", JSON.stringify(result).slice(0, 300));
+      console.error("No audio in Gemini response:", JSON.stringify(result).slice(0, 500));
       return { statusCode: 502, headers, body: JSON.stringify({ error: "No audio returned" }) };
+    }
+
+    // Gemini TTS returns PCM audio — convert to WAV so browsers can play it
+    // mimeType is usually "audio/L16;codec=pcm;rate=24000" or similar
+    const sampleRate = (() => {
+      const m = String(mimeType).match(/rate=(\d+)/i);
+      return m ? parseInt(m[1]) : 24000;
+    })();
+
+    // If it's already a standard format (mp3/wav/ogg), pass through directly
+    const isRaw = /L16|pcm/i.test(mimeType);
+    let finalAudio = audioData;
+
+    if (isRaw) {
+      // Decode base64 PCM, build WAV header, re-encode to base64
+      const pcmBuffer = Buffer.from(audioData, "base64");
+      const numChannels = 1;
+      const bitsPerSample = 16;
+      const byteRate = sampleRate * numChannels * bitsPerSample / 8;
+      const blockAlign = numChannels * bitsPerSample / 8;
+      const dataSize = pcmBuffer.length;
+      const headerSize = 44;
+      const wav = Buffer.alloc(headerSize + dataSize);
+
+      // RIFF header
+      wav.write("RIFF", 0); wav.writeUInt32LE(headerSize - 8 + dataSize, 4); wav.write("WAVE", 8);
+      wav.write("fmt ", 12); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20);
+      wav.writeUInt16LE(numChannels, 22); wav.writeUInt32LE(sampleRate, 24);
+      wav.writeUInt32LE(byteRate, 28); wav.writeUInt16LE(blockAlign, 32);
+      wav.writeUInt16LE(bitsPerSample, 34);
+      wav.write("data", 36); wav.writeUInt32LE(dataSize, 40);
+      pcmBuffer.copy(wav, 44);
+
+      finalAudio = wav.toString("base64");
     }
 
     return {
       statusCode: 200,
       headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({ audioContent: audioData, format: "mp3" }),
+      body: JSON.stringify({ audioContent: finalAudio, format: isRaw ? "wav" : "mp3" }),
     };
 
   } catch (err) {

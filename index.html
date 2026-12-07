@@ -66,10 +66,11 @@ section.blk{padding:34px 0}
 .face{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:800;font-size:.85rem;text-align:center;padding:8px;backface-visibility:hidden;background:var(--a1);box-shadow:inset -5px -5px 10px var(--a1d),inset 5px 5px 10px var(--a1l)}
 .face i{font-style:normal;font-size:2rem}
 /* 3D shelf */
-.shelf{display:flex;gap:26px;overflow-x:auto;padding:30px 20px 0;perspective:900px;scrollbar-width:none;position:relative}
+.shelf{display:flex;gap:26px;padding:30px 20px 0;perspective:900px;position:relative}
 .shelf::-webkit-scrollbar{display:none}
-.shelfwrap{position:relative;padding-bottom:60px}
-.shelfwrap::after{content:"";position:absolute;left:10px;right:10px;bottom:38px;height:16px;border-radius:10px;background:var(--cd);box-shadow:4px 4px 9px var(--lo),-3px -3px 8px var(--hi);z-index:0}
+.shelfwrap{position:relative;padding-bottom:60px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shelfwrap::-webkit-scrollbar{display:none}
+.shelfwrap::after{content:"";position:absolute;left:10px;right:10px;bottom:38px;height:16px;border-radius:10px;background:transparent;box-shadow:none;z-index:0;pointer-events:none}
 .bk{flex:none;width:92px;position:relative;transform-style:preserve-3d;transform:rotateY(-32deg);transition:transform .5s;display:flex;flex-direction:column;align-items:center;margin-right:8px}
 .bk:hover,.bk:focus-visible{transform:rotateY(-4deg) translateY(-12px)}
 .bk-book{width:92px;height:136px;position:relative;transform-style:preserve-3d;flex-shrink:0}
@@ -719,13 +720,14 @@ async function ttsSpeak(){
     if(!resp.ok){
       let errMsg="Voice unavailable";
       try{const e=await resp.json();errMsg=e.error||errMsg}catch(_){}
-      if(resp.status===401||resp.status===500)ttsSt("⚠ TTS API key not set. Ask admin to add OPENAI_API_KEY in Netlify.");
+      if(resp.status===401||resp.status===500)ttsSt("⚠ Voice unavailable — check GEMINI_API_KEY in Netlify settings.");
       else ttsSt("Voice error ("+resp.status+") — skipping paragraph.");
       TT.i++;setTimeout(()=>ttsSpeak(),400);return}
     const data=await resp.json();
     if(gen!==TT.gen||!TT.on)return;
     const bytes=Uint8Array.from(atob(data.audioContent),c=>c.charCodeAt(0));
-    const blob=new Blob([bytes],{type:"audio/mp3"});
+    const mime=data.format==="wav"?"audio/wav":data.format==="ogg"?"audio/ogg":"audio/mpeg";
+    const blob=new Blob([bytes],{type:mime});
     const url=URL.createObjectURL(blob);
     const audio=new Audio(url);
     TT.audio=audio;
