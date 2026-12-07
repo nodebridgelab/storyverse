@@ -1,10 +1,16 @@
-// STORYVERSE TTS Proxy — OpenAI TTS (natural Hindi voice)
-// API key stored server-side only in OPENAI_API_KEY env variable
+// STORYVERSE TTS Proxy — Google Gemini TTS
+// API key stored server-side only in GEMINI_API_KEY env variable
 
 const ALLOWED_ORIGINS = [
   "https://storyverse.in",
   "https://storyverse-reads.netlify.app",
 ];
+function isAllowedOrigin(origin) {
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.includes(origin)) return true;
+  if (/^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin)) return true;
+  return false;
+}
 
 const MAX_TEXT_LEN = 4096;
 
@@ -22,7 +28,6 @@ function checkRate(ip) {
   return true;
 }
 
-// Cleanup old IPs every 5 minutes
 setInterval(() => {
   const now = Date.now();
   for (const ip in rateLimitStore) {
@@ -31,10 +36,29 @@ setInterval(() => {
   }
 }, 300000);
 
+// Gemini voice map — voice param from frontend mapped to Gemini voice names
+// Gemini supports: Aoede, Charon, Fenrir, Kore, Puck, Schedar, Zubenelgenubi etc.
+const VOICE_MAP = {
+  nova:    "Aoede",    // warm female
+  shimmer: "Kore",     // soft female
+  alloy:   "Puck",     // neutral
+  echo:    "Charon",   // calm male
+  onyx:    "Fenrir",   // deep male
+  fable:   "Schedar",  // expressive
+};
+
 exports.handler = async (event) => {
   const origin = event.headers["origin"] || "";
-  const corsOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
 
+  if (origin && !isAllowedOrigin(origin)) {
+    return {
+      statusCode: 403,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Forbidden" }),
+    };
+  }
+
+  const corsOrigin = isAllowedOrigin(origin) ? origin : ALLOWED_ORIGINS[0];
   const headers = {
     "Access-Control-Allow-Origin": corsOrigin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -45,18 +69,18 @@ exports.handler = async (event) => {
   if (event.httpMethod === "OPTIONS") {
     return { statusCode: 204, headers, body: "" };
   }
-
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, headers, body: JSON.stringify({ error: "Method not allowed" }) };
   }
 
-  // Rate limit
-  const ip = event.headers["x-forwarded-for"]?.split(",")[0]?.trim() || "unknown";
+  const ip =
+    event.headers["x-nf-client-connection-ip"] ||
+    event.headers["x-forwarded-for"]?.split(",")[0]?.trim() ||
+    "unknown";
   if (!checkRate(ip)) {
     return { statusCode: 429, headers, body: JSON.stringify({ error: "Too many requests" }) };
   }
 
-  // Parse body
   let body;
   try {
     body = JSON.parse(event.body || "{}");
@@ -64,9 +88,8 @@ exports.handler = async (event) => {
     return { statusCode: 400, headers, body: JSON.stringify({ error: "Invalid JSON" }) };
   }
 
-  const { text, voice = "nova", speed = 1.0 } = body;
+  const { text, voice = "nova" } = body;
 
-  // Validate
   if (!text || typeof text !== "string" || text.trim().length === 0) {
     return { statusCode: 400, headers, body: JSON.stringify({ error: "Text required" }) };
   }
@@ -74,48 +97,58 @@ exports.handler = async (event) => {
     return { statusCode: 400, headers, body: JSON.stringify({ error: "Text too long" }) };
   }
 
-  // Allowed voices — OpenAI TTS voices
-  const ALLOWED_VOICES = new Set(["alloy", "echo", "fable", "onyx", "nova", "shimmer"]);
+  const ALLOWED_VOICES = new Set(Object.keys(VOICE_MAP));
   if (!ALLOWED_VOICES.has(voice)) {
     return { statusCode: 400, headers, body: JSON.stringify({ error: "Invalid voice" }) };
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return { statusCode: 500, headers, body: JSON.stringify({ error: "TTS not configured" }) };
   }
 
   try {
-    // Call OpenAI TTS API
-    const response = await fetch("https://api.openai.com/v1/audio/speech", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "tts-1-hd",   // High quality model
-        input: text,
-        voice: voice,         // nova = natural female, onyx = natural male
-        speed: Math.min(Math.max(speed, 0.25), 4.0),
-        response_format: "mp3",
-      }),
-    });
+    const geminiVoice = VOICE_MAP[voice] || "Aoede";
+
+    // Gemini TTS API
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: geminiVoice }
+              }
+            }
+          }
+        }),
+      }
+    );
 
     if (!response.ok) {
       const err = await response.text();
-      console.error("OpenAI TTS error:", err);
+      console.error("Gemini TTS error:", err);
       return { statusCode: 502, headers, body: JSON.stringify({ error: "TTS API error" }) };
     }
 
-    // Convert audio to base64
-    const audioBuffer = await response.arrayBuffer();
-    const base64Audio = Buffer.from(audioBuffer).toString("base64");
+    const result = await response.json();
+
+    // Extract base64 audio from Gemini response
+    const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+    if (!audioData) {
+      console.error("No audio in Gemini response:", JSON.stringify(result).slice(0, 300));
+      return { statusCode: 502, headers, body: JSON.stringify({ error: "No audio returned" }) };
+    }
 
     return {
       statusCode: 200,
       headers: { ...headers, "Content-Type": "application/json" },
-      body: JSON.stringify({ audioContent: base64Audio, format: "mp3" }),
+      body: JSON.stringify({ audioContent: audioData, format: "mp3" }),
     };
 
   } catch (err) {

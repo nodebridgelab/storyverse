@@ -19,7 +19,7 @@
 --serif:"Fraunces",Georgia,serif;--sans:"Nunito",system-ui,sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;transition:background .5s,color .5s;min-height:100vh}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.6;transition:background .5s,color .5s;min-height:100vh;max-width:100vw;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;border:none;cursor:pointer;color:inherit;background:none}
 h1,h2,h3{font-family:var(--serif);line-height:1.15}
@@ -33,7 +33,7 @@ h1,h2,h3{font-family:var(--serif);line-height:1.15}
 .ch{display:inline-block;font-size:.78rem;font-weight:800;color:#fff;padding:7px 14px;border-radius:18px;background:var(--a2);box-shadow:inset -2px -2px 5px var(--a2d),inset 2px 2px 5px var(--a2l),2px 2px 5px var(--lo)}
 .ch.q{background:var(--cd);color:var(--tx);box-shadow:3px 3px 7px var(--lo),-3px -3px 7px var(--hi)}
 /* top bar */
-header{position:sticky;top:0;z-index:50;padding:12px 0 8px;background:var(--bg);transition:background .5s}
+header{position:sticky;top:0;z-index:50;padding:12px 0 8px;background:var(--bg);transition:background .5s;overflow:hidden;max-width:100vw}
 .top{display:flex;align-items:center;gap:12px}
 .brand{font-family:var(--serif);font-weight:800;font-size:1.35rem}.brand b{color:var(--a1)}
 .top .sp{flex:1}
@@ -106,7 +106,21 @@ section.blk{padding:34px 0}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);background:var(--a1);color:#fff;padding:12px 22px;border-radius:24px;font-weight:800;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:300}.toast.on{opacity:1;transform:translate(-50%,0)}
 footer{padding:40px 0 50px;text-align:center;font-size:.82rem;opacity:.7}
 .note{font-size:.8rem;padding:14px 18px;margin-top:22px;opacity:.85}
-@media(max-width:800px){.hero,.det{grid-template-columns:1fr}.det .big{max-width:230px;margin:0 auto}.stage{order:-1}}
+@media(max-width:800px){
+  .hero,.det{grid-template-columns:1fr}
+  .det .big{max-width:230px;margin:0 auto}
+  .stage{order:-1}
+  .hero h1{font-size:clamp(1.7rem,8vw,2.5rem)}
+  .wrap{padding:0 14px}
+  .shelf{padding:20px 10px 0;gap:16px}
+  .bk{width:76px}.bk-book{width:76px;height:112px}
+  .bk .f{font-size:.7rem}.bk .f i{font-size:1.4rem}
+  .grid{grid-template-columns:1fr}
+  .tools{gap:6px;padding:10px 12px}
+  .tools .bt{padding:7px 11px;font-size:.75rem}
+  .share-row{gap:8px}
+  .share-row a,.share-row button{min-width:60px;padding:10px 10px;font-size:.72rem}
+}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}.tilt,.bk{transition:none}}
 /* admin + narration */
 .in{width:100%;padding:12px 14px;border:none;border-radius:16px;background:var(--bg);color:var(--tx);font:inherit;box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi);margin:6px 0 12px}
@@ -211,12 +225,15 @@ html[data-dm="1"] body{background:var(--bg);color:var(--tx)}
   <div class="top"><a class="brand" href="#/home">STORY<b>VERSE</b></a><span class="sp"></span>
     <button class="dm-btn" id="dmBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
     <button class="notif-btn" id="notifBtn" onclick="toggleNotif()" aria-label="Weekly story notifications">🔔</button>
-    <a class="bt soft" href="#/library" style="padding:9px 16px">&#9825; Library</a></div>
+    <a class="bt soft" href="#/library" style="padding:9px 16px">&#9825; Library</a>
+    <button class="bt" id="sgBtn" aria-label="Open the story guide" aria-expanded="false" style="padding:9px 14px;font-size:.82rem" onclick="document.getElementById('sgP').classList.toggle('on')">✨ Guide</button></div>
   <div class="srch"><input class="in" id="q" type="search" placeholder="Find a story that feels right" aria-label="Search stories" autocomplete="off" maxlength="80"><div class="cd sug" id="sug" role="listbox"></div></div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
 </div></header>
 <main id="app"><div style="max-width:900px;margin:0 auto;padding:20px"><h1>STORYVERSE</h1><p>Original stories to read and listen to, in every mood.</p><p>STORYVERSE is a small library of original fiction told in short chapters. Pick a mood, open a story, and read on your phone or let a voice read it aloud. Every category has its own colours, from candy-bright casual stories to quiet mint-green tales of healing, and a story guide can suggest what to read next.</p><h2>Categories</h2><ul><li><a href="/category/casual/">Casual</a></li><li><a href="/category/romance/">Romance</a></li><li><a href="/category/business/">Business</a></li><li><a href="/category/sad/">Sad &amp; Healing</a></li><li><a href="/category/mystery/">Mystery &amp; Adventure</a></li></ul><h2>Stories</h2><ul><li><a href="/book/tuesday-tiffin/">The Tuesday Tiffin Club</a></li><li><a href="/book/monsoon-platform/">Monsoon at Platform Nine</a></li><li><a href="/book/sixth-floor/">The Sixth Floor Gamble</a></li><li><a href="/book/river-kept/">What the River Kept</a></li><li><a href="/book/last-lighthouse/">The Last Lighthouse of Kanyakumari</a></li><li><a href="/book/silent-city/">Letters from a Silent City</a></li><li><a href="/book/casual-the-last-samosa/">The Last Samosa</a></li><li><a href="/book/casual-the-wall-between-us/">The Wall Between Us</a></li><li><a href="/book/casual-chai-for-the-whole-lane/">Chai for the Whole Lane</a></li><li><a href="/book/casual-grandpa-learns-to-text/">Grandpa Learns to Text</a></li><li><a href="/book/casual-the-tiffin-mixup/">The Tiffin Mix-Up</a></li><li><a href="/book/casual-the-plant-lady/">The Plant Lady</a></li><li><a href="/book/casual-the-sunday-market/">The Sunday Market</a></li><li><a href="/book/casual-the-wrong-delivery/">The Wrong Delivery</a></li><li><a href="/book/casual-power-cut-at-eleven/">Power Cut at Eleven</a></li><li><a href="/book/casual-the-borrower/">The Borrower</a></li><li><a href="/book/casual-late-night-chai-stall/">Late Night Chai Stall</a></li><li><a href="/book/casual-novel-the-fourth-floor-club/">The Fourth Floor Club</a></li><li><a href="/book/sad-the-unsent-letters/">The Unsent Letters</a></li><li><a href="/book/sad-monsoon-tenant/">Monsoon Tenant</a></li><li><a href="/book/sad-the-empty-swing/">The Empty Swing</a></li><li><a href="/book/sad-the-last-voicemail/">The Last Voicemail</a></li><li><a href="/book/sad-the-cricket-bat/">The Cricket Bat</a></li><li><a href="/book/sad-a-chair-at-the-table/">A Chair at the Table</a></li><li><a href="/book/sad-the-forwarded-joke/">The Forwarded Joke</a></li><li><a href="/book/sad-moving-day/">Moving Day</a></li><li><a href="/book/sad-the-yellow-scooter/">The Yellow Scooter</a></li><li><a href="/book/sad-retirement-speech/">Retirement Speech</a></li><li><a href="/book/sad-the-bench-by-the-lake/">The Bench by the Lake</a></li><li><a href="/book/sad-novel-the-year-of-small-goodbyes/">The Year of Small Goodbyes</a></li><li><a href="/book/romance-the-carpool/">The Carpool</a></li><li><a href="/book/romance-second-attempt/">Second Attempt</a></li><li><a href="/book/romance-the-library-fine/">The Library Fine</a></li><li><a href="/book/romance-rainy-season-neighbour/">Rainy Season Neighbour</a></li><li><a href="/book/romance-the-wedding-guest/">The Wedding Guest</a></li><li><a href="/book/romance-translated-letters/">Translated Letters</a></li><li><a href="/book/romance-the-dog-walker/">The Dog Walker</a></li><li><a href="/book/romance-the-long-train/">The Long Train</a></li><li><a href="/book/romance-an-accidental-number/">An Accidental Number</a></li><li><a href="/book/romance-the-kolkata-bookshop/">The Kolkata Bookshop</a></li><li><a href="/book/romance-novel-the-whole-year-round/">The Whole Year Round</a></li><li><a href="/book/business-the-reference-call/">The Reference Call</a></li><li><a href="/book/business-notice-period/">Notice Period</a></li><li><a href="/book/business-the-last-all-hands/">The Last All-Hands</a></li><li><a href="/book/business-the-office-dog/">The Office Dog</a></li><li><a href="/book/business-the-exit-interview/">The Exit Interview</a></li><li><a href="/book/business-the-pivot-call/">The Pivot Call</a></li><li><a href="/book/business-the-first-hire/">The First Hire</a></li><li><a href="/book/business-the-retainer/">The Retainer</a></li><li><a href="/book/business-the-acquisition-offer/">The Acquisition Offer</a></li><li><a href="/book/business-the-intern-problem/">The Intern Problem</a></li><li><a href="/book/business-novel-the-second-desk/">The Second Desk</a></li><li><a href="/book/mystery-the-clock-winder-of-fort-kochi/">The Clock Winder of Fort Kochi</a></li><li><a href="/book/mystery-a-letter-for-miss-dsouza/">A Letter for Miss D&#x27;Souza</a></li><li><a href="/book/mystery-the-tea-auction-theft/">The Tea Auction Theft</a></li><li><a href="/book/mystery-seven-steps-to-dzongri/">Seven Steps to Dzongri</a></li><li><a href="/book/mystery-the-quiet-inspector-of-lucknow/">The Quiet Inspector of Lucknow</a></li><li><a href="/book/mystery-night-ferry-to-port-blair/">Night Ferry to Port Blair</a></li><li><a href="/book/mystery-the-stepwell-cipher/">The Stepwell Cipher</a></li><li><a href="/book/mystery-the-keepers-missing-page/">The Keeper&#x27;s Missing Page</a></li><li><a href="/book/mystery-the-vanishing-painter/">The Vanishing Painter</a></li><li><a href="/book/mystery-the-inheritance-map/">The Inheritance Map</a></li><li><a href="/book/mystery-the-witness-tree/">The Witness Tree</a></li><li><a href="/book/mystery-novel-the-postmaster-of-ahmedabad/">The Postmaster of Ahmedabad</a></li></ul><h2>From the library</h2><p><strong><a href="/book/tuesday-tiffin/">The Tuesday Tiffin Club</a></strong>: Five strangers on the fourth floor of a Pune software office swap lunch boxes every Tuesday. By the third week they are swapping secrets too.</p><p><strong><a href="/book/monsoon-platform/">Monsoon at Platform Nine</a></strong>: Two commuters, one delayed local train, and a shared umbrella that neither of them can afford to return.</p><p><strong><a href="/book/sixth-floor/">The Sixth Floor Gamble</a></strong>: A bootstrapped founder has ninety days of cash, one impossible client, and a board that wants a miracle by quarter-end.</p><p><strong><a href="/book/river-kept/">What the River Kept</a></strong>: After her father&#x27;s death, Lakshmi returns to a Kerala village to scatter his ashes and finds the river has been keeping things for her.</p><p><strong><a href="/book/last-lighthouse/">The Last Lighthouse of Kanyakumari</a></strong>: A marine archaeologist returns to a decommissioned lighthouse to learn why three ships vanished in its final year of operation.</p><p><strong><a href="/book/silent-city/">Letters from a Silent City</a></strong>: In 1946 Shimla, a postal clerk inherits a sack of undelivered letters, all addressed to a street that burned down in 1932.</p><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></div></main>
-<footer><div class="wrap">STORYVERSE &middot; original stories to read and listen to &middot; your progress and favourites are saved in this browser &middot; <a href="/about/" style="text-decoration:underline">About</a> &middot; <a href="/contact/" style="text-decoration:underline">Contact</a> &middot; <a href="#/privacy" style="text-decoration:underline">Privacy</a> &middot; <a href="#/terms" style="text-decoration:underline">Terms</a> &middot; <a href="#/blog" style="text-decoration:underline">Blog</a> &middot; <a href="#/admin" style="text-decoration:underline">Admin</a> &middot; <a href="#/uploads" style="text-decoration:underline">Files</a></div></footer>
+<footer><div class="wrap">STORYVERSE &middot; original stories to read and listen to &middot; your progress and favourites are saved in this browser &middot; <a href="/about/" style="text-decoration:underline">About</a> &middot; <a href="/contact/" style="text-decoration:underline">Contact</a> &middot; <a href="#/privacy" style="text-decoration:underline">Privacy</a> &middot; <a href="#/terms" style="text-decoration:underline">Terms</a> &middot; <a href="#/blog" style="text-decoration:underline">Blog</a> &middot; <a href="#/admin" style="text-decoration:underline">Admin</a> &middot; <a href="#/uploads" style="text-decoration:underline">Files</a>
+<br><br><a href="https://t.me/StoryverseReaders" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:20px;background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff;font-weight:800;font-size:.82rem;text-decoration:none;opacity:1;box-shadow:0 4px 14px rgba(42,171,238,.35);transition:.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.587l-2.95-.924c-.642-.204-.657-.642.136-.953l11.52-4.44c.537-.194 1.006.131.376.978z"/></svg> Join StoryverseReaders on Telegram</a>
+</div></footer>
 <button class="bt fab" id="sgBtn" aria-label="Open the story guide" aria-expanded="false">✨ Find my next read</button>
 <div class="cd sgp" id="sgP" role="dialog" aria-label="Story guide"><div class="sgh"><b>Story guide</b><button class="bt soft" id="sgX" aria-label="Close" style="padding:6px 12px">✕</button></div>
 <div class="sgm" id="sgM" aria-live="polite"></div>
@@ -230,11 +247,15 @@ html[data-dm="1"] body{background:var(--bg);color:var(--tx)}
   <h3>Share this story</h3>
   <div class="share-row">
     <a id="shWa" href="#" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
-    <a id="shIg" href="#" target="_blank" rel="noopener"><span>📸</span>Instagram</a>
+    <a id="shTg" href="#" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff;box-shadow:4px 4px 10px rgba(42,171,238,.35),-3px -3px 7px rgba(255,255,255,.2)"><span>✈️</span>Telegram</a>
     <a id="shTw" href="#" target="_blank" rel="noopener"><span>🐦</span>Twitter/X</a>
     <button id="shCopyBtn" onclick="shCopy()"><canvas id="shCopyCanvas" height="104"></canvas></button>
     <button onclick="shNative()"><span>↗</span>More</button>
   </div>
+  <a href="https://t.me/StoryverseReaders" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:20px;background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 4px 16px rgba(42,171,238,.4);transition:.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.587l-2.95-.924c-.642-.204-.657-.642.136-.953l11.52-4.44c.537-.194 1.006.131.376.978z"/></svg>
+    Join our Telegram community
+  </a>
   <button onclick="closeShare()" class="bt soft" style="align-self:center;margin-top:4px">Close</button>
 </div>
 
@@ -353,7 +374,7 @@ function vHome(){
   </div>
   <section class="blk"><div class="sh"><h2>What are you in the mood for?</h2></div><p class="sub">Choose a mood. Find a story that speaks to it.</p>
     <div class="ringwrap"><div class="ring">${Object.entries(CATS).map(([k,c],i)=>`<a class="face" style="${tvars(c.t)};background:${(TH[c.t]||TH.candy).a1};transform:rotateY(${i*(360/NC)}deg) translateZ(${RAD}px)" href="#/cat/${k}"><i>${c.g}</i>${c.n}</a>`).join("")}</div></div>
-    <button class="bt fab-inline" id="sgBtn" aria-label="Open the story guide" aria-expanded="false" onclick="document.getElementById('sgP').classList.toggle('on')">✨ Find my next read</button></section>
+    </section>
   <section class="blk"><div class="sh"><h2>On the shelf</h2></div><p class="sub">Take a closer look. Your next read is waiting on the shelf.</p>
     <div class="shelfwrap"><div class="shelf">${BOOKS.map(shelfBook).join("")}</div></div></section>
   <section class="blk"><div class="sh"><h2>All stories</h2></div><div class="grid">${BOOKS.map(card).join("")}</div>
@@ -481,7 +502,7 @@ function vEditor(){
   <label class="lbl">Title</label><input class="in" value="${esc(D.title)}" oninput="D.title=this.value">
   <label class="lbl">Author</label><input class="in" value="${esc(D.author)}" oninput="D.author=this.value">
   <label class="lbl">Category (its colour theme applies automatically)</label>
-  <select class="in" onchange="D.cat=this.value;applyTheme(CATS[D.cat].t)">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${D.cat===k?"selected":""}>${esc(c.g)} ${esc(c.n)}</option>`).join("")}</select>
+  <select class="in" onchange="D.cat=this.value">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${D.cat===k?"selected":""}>${esc(c.g)} ${esc(c.n)}</option>`).join("")}</select>
   <label class="lbl">Status</label><select class="in" onchange="D.status=this.value">${["Ongoing","Completed"].map(s=>`<option ${D.status===s?"selected":""}>${s}</option>`).join("")}</select>
   <label class="lbl">Short description</label><textarea class="in" rows="3" oninput="D.desc=this.value">${esc(D.desc)}</textarea>
   <label class="switch"><input type="checkbox" ${D.featured?"checked":""} onchange="D.featured=this.checked"> Feature this book on the home page</label>
@@ -511,12 +532,12 @@ async function adminLogin(f){
     if(ok){SV("svc_lock",{fails:0,until:0});adminOK=true;route()}
     else if(ok===false){const fails=(+L.fails||0)+1,wait=fails>=5?Math.min(900,30*Math.pow(2,fails-5)):0;SV("svc_lock",{fails,until:wait?now+wait*1000:0});toast(wait?"Too many attempts. Locked for "+wait+" seconds.":(CLOUD?"Wrong email or password, or not an admin account":"Wrong password"))}
   }finally{loginBusy=false}}
-function newBook(){D={isNew:true,title:"",author:"",cat:CATS.casual?"casual":Object.keys(CATS)[0],status:"Ongoing",desc:"",featured:false,published:true,ch:[{t:"Chapter 1",x:"",a:""}]};route();applyTheme(CATS[D.cat].t)}
-function editBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;D=JSON.parse(JSON.stringify(b));D.isNew=false;D.origId=id;route();applyTheme(C(D).t)}
-function addCh(){D.ch.push({t:"Chapter "+(D.ch.length+1),x:"",a:""});const y=scrollY;route();applyTheme(CATS[D.cat].t);scrollTo(0,y)}
-function rmCh(i){if(D.ch.length<2){toast("A book needs at least one chapter");return}D.ch.splice(i,1);const y=scrollY;route();applyTheme(CATS[D.cat].t);scrollTo(0,y)}
+function newBook(){D={isNew:true,title:"",author:"",cat:CATS.casual?"casual":Object.keys(CATS)[0],status:"Ongoing",desc:"",featured:false,published:true,ch:[{t:"Chapter 1",x:"",a:""}]};route();applyTheme("candy")}
+function editBook(id){const b=BOOKS.find(x=>x.id===id);if(!b)return;D=JSON.parse(JSON.stringify(b));D.isNew=false;D.origId=id;route();applyTheme("candy")}
+function addCh(){D.ch.push({t:"Chapter "+(D.ch.length+1),x:"",a:""});const y=scrollY;route();applyTheme("candy");scrollTo(0,y)}
+function rmCh(i){if(D.ch.length<2){toast("A book needs at least one chapter");return}D.ch.splice(i,1);const y=scrollY;route();applyTheme("candy");scrollTo(0,y)}
 function loadTxt(inp){const f=inp.files&&inp.files[0];if(!f)return;if(f.size>20000000){toast("That file is too large (20 MB maximum)");inp.value="";return}const r=new FileReader();r.onload=()=>{const ch=splitChapters(r.result);
-  if(!ch.length){toast("No text found in that file");return}D.ch=ch;if(!D.title)D.title=f.name.replace(/\.txt$/i,"");toast(ch.length+" chapter(s) imported");route();applyTheme(CATS[D.cat].t)};r.readAsText(f)}
+  if(!ch.length){toast("No text found in that file");return}D.ch=ch;if(!D.title)D.title=f.name.replace(/\.txt$/i,"");toast(ch.length+" chapter(s) imported");route();applyTheme("candy")};r.readAsText(f)}
 
 async function loadPdf(inp){
   const f=inp.files&&inp.files[0];if(!f)return;
@@ -558,7 +579,7 @@ async function loadPdf(inp){
     D.ch=ch;
     if(st){st.textContent="✅ "+ch.length+" chapter(s) imported! Check title & author above, choose category, then Save.";st.style.color="var(--a1)"}
     toast(ch.length+" chapter(s) imported from PDF");
-    route();applyTheme(CATS[D.cat].t);
+    route();applyTheme("candy");
     // Re-show status after route re-render
     setTimeout(()=>{const s2=$("pdfStatus");if(s2){s2.style.display="block";s2.textContent="✅ "+ch.length+" chapter(s) imported! Review title, author & category, then Save.";s2.style.color="var(--a1)"}},100);
   }catch(e){console.error(e);toast("Could not read PDF — try a text file instead");if(st){st.style.display="none"}}
@@ -959,8 +980,8 @@ function openShare(title,id,ch){
   _shareUrl=`${location.origin}${location.pathname}#/read/${id}/${ch}`;
   const wa=`https://wa.me/?text=${encodeURIComponent(title+" — read it on STORYVERSE\n"+_shareUrl)}`;
   const tw=`https://twitter.com/intent/tweet?text=${encodeURIComponent("Reading '"+title+"' on STORYVERSE 📖")}&url=${encodeURIComponent(_shareUrl)}`;
-  const ig="https://www.instagram.com/"; // Instagram doesn't support direct link share
-  $("shWa").href=wa;$("shTw").href=tw;$("shIg").href=ig;
+  const tg=`https://t.me/share/url?url=${encodeURIComponent(_shareUrl)}&text=${encodeURIComponent("📖 "+title+" — read it on STORYVERSE")}`;
+  $("shWa").href=wa;$("shTw").href=tw;$("shTg").href=tg;
   $("shareSheet").classList.add("on");$("shareOv").classList.add("on");
   document.body.style.overflow="hidden";
 }
