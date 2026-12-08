@@ -227,7 +227,7 @@ html[data-dm="1"] body{background:var(--bg);color:var(--tx)}
     <button class="dm-btn" id="dmBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
     <button class="notif-btn" id="notifBtn" onclick="toggleNotif()" aria-label="Weekly story notifications">🔔</button>
     <a class="bt soft" href="#/library" style="padding:9px 16px">&#9825; Library</a>
-    <button class="bt" id="sgBtn" aria-label="Open the story guide" aria-expanded="false" style="padding:9px 14px;font-size:.82rem" onclick="document.getElementById('sgP').classList.toggle('on')">✨ Guide</button></div>
+    <button class="bt" id="sgBtn" aria-label="Open the story guide" aria-expanded="false" style="padding:9px 14px;font-size:.82rem" onclick="sgToggle()">✨ Guide</button></div>
   <div class="srch"><input class="in" id="q" type="search" placeholder="Find a story that feels right" aria-label="Search stories" autocomplete="off" maxlength="80"><div class="cd sug" id="sug" role="listbox"></div></div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
 </div></header>
