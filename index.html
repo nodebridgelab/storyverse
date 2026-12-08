@@ -53,25 +53,27 @@ header{position:sticky;top:0;z-index:50;padding:12px 0 8px;background:var(--bg);
 .tilt .gl{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:74px;color:#fff;transform:translateZ(70px);text-shadow:4px 6px 0 var(--a1d)}
 .tilt .tt{position:absolute;left:14px;right:14px;top:150px;text-align:center;font-family:var(--serif);font-weight:800;font-size:1.25rem;color:#fff;transform:translateZ(46px)}
 .tilt .au{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:.72rem;letter-spacing:.14em;font-weight:800;color:#fff;opacity:.85;transform:translateZ(22px)}
-.tilt .orb{display:none}.tilt .orb.b{display:none}
+.tilt .orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:orbf 4s ease-in-out infinite;width:28px;height:28px;top:18px;left:18px}
+.tilt .orb.b{width:16px;height:16px;top:28px;left:52px;animation-delay:1.4s;background:rgba(255,255,255,.12)}
+@keyframes orbf{0%,100%{transform:translateZ(30px) scale(1);opacity:.7}50%{transform:translateZ(55px) scale(1.18);opacity:1}}
 /* sections */
 section.blk{padding:34px 0}
 .sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
 .sh h2{font-size:1.6rem}.sub{opacity:.75;font-size:.92rem;margin-bottom:18px}
 /* ring carousel */
-.ringwrap{perspective:1000px;height:230px;display:flex;align-items:center;justify-content:center;overflow:visible;position:relative;z-index:1}
-.ring{position:relative;width:104px;height:140px;transform-style:preserve-3d;animation:spin 26s linear infinite}
+.ringwrap{perspective:1000px;height:340px;display:flex;align-items:center;justify-content:center;overflow:visible;position:relative;z-index:1}
+.ring{position:relative;width:120px;height:155px;transform-style:preserve-3d;animation:spin 22s linear infinite}
 .ringwrap:hover .ring,.ringwrap:active .ring{animation-play-state:paused}
-@keyframes spin{from{transform:rotateX(-6deg) rotateY(0)}to{transform:rotateX(-6deg) rotateY(360deg)}}
-.face{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:800;font-size:.85rem;text-align:center;padding:8px;backface-visibility:hidden;background:var(--a1);box-shadow:inset -5px -5px 10px var(--a1d),inset 5px 5px 10px var(--a1l)}
+@keyframes spin{from{transform:rotateX(-25deg) rotateY(0)}to{transform:rotateX(-25deg) rotateY(360deg)}}
+.face{position:absolute;inset:0;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:800;font-size:.85rem;text-align:center;padding:8px;background:var(--a1);box-shadow:inset -5px -5px 10px var(--a1d),inset 5px 5px 10px var(--a1l)}
 .face i{font-style:normal;font-size:2rem}
 /* 3D shelf */
-.shelf{display:flex;gap:26px;padding:30px 20px 0;perspective:900px;position:relative}
+.shelf{display:flex;gap:0;padding:30px 24px 0;perspective:900px;position:relative}
 .shelf::-webkit-scrollbar{display:none}
 .shelfwrap{position:relative;padding-bottom:60px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .shelfwrap::-webkit-scrollbar{display:none}
 .shelfwrap::after{content:"";position:absolute;left:10px;right:10px;bottom:38px;height:16px;border-radius:10px;background:transparent;box-shadow:none;z-index:0;pointer-events:none}
-.bk{flex:none;width:92px;position:relative;transform-style:preserve-3d;transform:rotateY(-32deg);transition:transform .5s;display:flex;flex-direction:column;align-items:center;margin-right:8px}
+.bk{flex:none;width:92px;position:relative;transform-style:preserve-3d;transform:rotateY(-28deg);transition:transform .5s;display:flex;flex-direction:column;align-items:center;margin-right:28px}
 .bk:hover,.bk:focus-visible{transform:rotateY(-4deg) translateY(-12px)}
 .bk-book{width:92px;height:136px;position:relative;transform-style:preserve-3d;flex-shrink:0}
 .bk .f{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:var(--a1);color:#fff;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:800;font-size:.8rem;box-shadow:inset -4px -4px 8px var(--a1d),inset 4px 4px 8px var(--a1l)}
@@ -153,7 +155,7 @@ textarea.in{resize:vertical;line-height:1.5}
 .sug.on{display:block}
 .sug a{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;font-weight:700;font-size:.88rem}
 .sug a:hover,.sug a:focus{background:var(--bg)}
-.fab{display:none}
+.fab{position:fixed;bottom:24px;right:20px;z-index:120;padding:14px 20px;font-size:.9rem;border-radius:30px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;align-items:center;gap:8px}
 .fab-inline{display:block;width:100%;margin:18px 0 4px;padding:16px;font-size:1rem;border-radius:18px;text-align:center}
 .sgp{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(440px,100vw);max-height:82vh;z-index:130;display:none;flex-direction:column;padding:14px 16px 20px;border-radius:24px 24px 0 0}
 .sgp.on{display:flex}
@@ -235,7 +237,7 @@ html[data-dm="1"] body{background:var(--bg);color:var(--tx)}
 <footer><div class="wrap">STORYVERSE &middot; original stories to read and listen to &middot; your progress and favourites are saved in this browser &middot; <a href="/about/" style="text-decoration:underline">About</a> &middot; <a href="/contact/" style="text-decoration:underline">Contact</a> &middot; <a href="#/privacy" style="text-decoration:underline">Privacy</a> &middot; <a href="#/terms" style="text-decoration:underline">Terms</a> &middot; <a href="#/blog" style="text-decoration:underline">Blog</a> &middot; <a href="#/admin" style="text-decoration:underline">Admin</a> &middot; <a href="#/uploads" style="text-decoration:underline">Files</a>
 <br><br><a href="https://t.me/StoryverseReaders" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:20px;background:linear-gradient(135deg,#2AABEE,#229ED9);color:#fff;font-weight:800;font-size:.82rem;text-decoration:none;opacity:1;box-shadow:0 4px 14px rgba(42,171,238,.35);transition:.2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''"><svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.48 14.587l-2.95-.924c-.642-.204-.657-.642.136-.953l11.52-4.44c.537-.194 1.006.131.376.978z"/></svg> Join StoryverseReaders on Telegram</a>
 </div></footer>
-<button class="bt fab" id="sgBtn" aria-label="Open the story guide" aria-expanded="false">✨ Find my next read</button>
+<button class="bt fab" id="sgFab" aria-label="Open the story guide" aria-expanded="false" onclick="sgToggle()">✨ Find my next read</button>
 <div class="cd sgp" id="sgP" role="dialog" aria-label="Story guide"><div class="sgh"><b>Story guide</b><button class="bt soft" id="sgX" aria-label="Close" style="padding:6px 12px">✕</button></div>
 <div class="sgm" id="sgM" aria-live="polite"></div>
 <div class="qr"><button class="bt soft" data-q="Surprise me">Surprise me</button><button class="bt soft" data-q="Something sad and healing">Sad and healing</button><button class="bt soft" data-q="Make me laugh">Make me laugh</button><button class="bt soft" data-q="Scroll to the shelf">Scroll to shelf</button></div>
@@ -365,7 +367,7 @@ function vHome(){
   if(cloudLoading)return LOADING;
   const f=BOOKS.find(b=>b.featured&&b.published!==false)||BOOKS.find(b=>b.published!==false)||BOOKS[BOOKS.length-1];
   if(!f)return `<div class="wrap"><section class="blk"><div class="cd mbx" style="margin:30px auto"><h2>No stories yet</h2><p style="margin:10px 0 18px">Add your first book from the admin panel.</p><a class="bt" href="#/admin">Open admin</a></div></section></div>`;
-  const NC=Object.keys(CATS).length,RAD=NC<3?128:Math.round(Math.max(128,58/Math.tan(Math.PI/NC)+22));
+  const NC=Object.keys(CATS).filter(k=>k!=="mature").length,RAD=Math.round(Math.max(200,70/Math.tan(Math.PI/NC)+40));
   return `<div class="wrap">
   <div class="hero">
     <div><span class="kick">Featured · ${C(f).n}</span>
@@ -374,7 +376,7 @@ function vHome(){
     <div class="stage" id="stage"><div class="tilt" id="tilt" style="${tvars(C(f).t)}"><div class="base"></div><div class="orb"></div><div class="orb b"></div><div class="gl">${f.g}</div><div class="tt">${esc(f.title)}</div><div class="au">STORYVERSE ORIGINAL</div></div></div>
   </div>
   <section class="blk"><div class="sh"><h2>What are you in the mood for?</h2></div><p class="sub">Choose a mood. Find a story that speaks to it.</p>
-    <div class="ringwrap"><div class="ring">${Object.entries(CATS).map(([k,c],i)=>`<a class="face" style="${tvars(c.t)};background:${(TH[c.t]||TH.candy).a1};transform:rotateY(${i*(360/NC)}deg) translateZ(${RAD}px)" href="#/cat/${k}"><i>${c.g}</i>${c.n}</a>`).join("")}</div></div>
+    <div class="ringwrap"><div class="ring">${Object.entries(CATS).filter(([k])=>k!=="mature").map(([k,c],i)=>{const ang=i*(360/NC);const rad=ang*Math.PI/180;const cosA=Math.cos(rad);const visible=cosA>-0.3;const op=visible?Math.max(0.45,0.45+0.55*((cosA+1)/2)):0;const sc=visible?Math.max(0.75,0.75+0.25*((cosA+1)/2)):0.7;return`<a class="face" style="${tvars(c.t)};background:${(TH[c.t]||TH.candy).a1};transform:rotateY(${ang}deg) translateZ(${RAD}px) scale(${sc.toFixed(2)});opacity:${op.toFixed(2)}" href="#/cat/${k}"><i>${c.g}</i>${c.n}</a>`}).join("")}</div></div>
     </section>
   <section class="blk"><div class="sh"><h2>On the shelf</h2></div><p class="sub">Take a closer look. Your next read is waiting on the shelf.</p>
     <div class="shelfwrap"><div class="shelf">${BOOKS.map(shelfBook).join("")}</div></div></section>
@@ -886,9 +888,9 @@ async function sgAsk(msg){
       if(act&&act.type==="scroll"&&SCROLLS.hasOwnProperty(act.target)){const sel=SCROLLS[act.target];if(sel&&document.querySelector(sel))document.querySelector(sel).scrollIntoView({behavior:"smooth"});else if(!sel)scrollTo({top:act.target==="top"?0:document.body.scrollHeight,behavior:"smooth"})}
       return}catch(e){/* fall back to built-in suggestions */}}
   const r=sgLocal(msg);sgAdd("b",r.text,r.links)}
-function sgToggle(on){const p=$("sgP"),btn=$("sgBtn");if(!p)return;p.classList.toggle("on",on===undefined?!p.classList.contains("on"):on);if(btn)btn.setAttribute("aria-expanded",p.classList.contains("on")?"true":"false");if(p.classList.contains("on")){if(!$("sgM").children.length)sgAdd("b","Hi! Tell me how you feel and I will suggest a story, or ask me to open a page or scroll somewhere.");const i=$("sgI");if(i)i.focus()}}
+function sgToggle(on){const p=$("sgP"),btn=$("sgBtn"),fab=$("sgFab");if(!p)return;p.classList.toggle("on",on===undefined?!p.classList.contains("on"):on);const isOn=p.classList.contains("on");if(btn)btn.setAttribute("aria-expanded",isOn?"true":"false");if(fab)fab.setAttribute("aria-expanded",isOn?"true":"false");if(isOn){if(!$("sgM").children.length)sgAdd("b","Hi! Tell me how you feel and I will suggest a story, or ask me to open a page or scroll somewhere.");const i=$("sgI");if(i)i.focus()}}
 document.addEventListener("click",e=>{
-  if(e.target.id==="sgBtn"||e.target.closest("#sgBtn"))sgToggle();
+  if(e.target.id==="sgBtn"||e.target.closest("#sgBtn")||e.target.id==="sgFab"||e.target.closest("#sgFab"))sgToggle();
   if(e.target.id==="sgX"||e.target.closest("#sgX"))sgToggle(false);
   const qb=e.target.closest(".qr button");if(qb)sgAsk(qb.dataset.q)});
 document.addEventListener("submit",e=>{if(e.target.id==="sgF"){e.preventDefault();const i=$("sgI"),v=i.value.trim();if(v){i.value="";sgAsk(v)}}});
