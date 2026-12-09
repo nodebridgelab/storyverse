@@ -369,8 +369,8 @@ function C(b){return hasCat(b.cat)?CATS[b.cat]:(CATS.casual||Object.values(CATS)
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
 
 /* ============ PIECES ============ */
-function shelfBook(b){const hasImg=b.coverUrl;return `<a class="bk" style="${tvars(C(b).t)}" href="#/book/${b.id}" aria-label="${esc(b.title)}"><div class="bk-book">${hasImg?`<img src="${esc(b.coverUrl)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 14px 14px 6px" alt="${esc(b.title)}" loading="lazy">`:`<div class="f"><i>${b.g||C(b).g}</i>${esc(b.title)}</div>`}<div class="s"></div></div><span class="bkname">${esc(b.title)}</span></a>`}
-function card(b){const hasImg=b.coverUrl;return `<a class="cd bcard" style="${tvars(C(b).t)}" href="#/book/${b.id}">${hasImg?`<img src="${esc(b.coverUrl)}" style="width:78px;height:106px;object-fit:cover;border-radius:20px;flex:none" alt="${esc(b.title)}" loading="lazy">`:`<div class="mcv">${b.g||C(b).g}</div>`}<div><h3>${esc(b.title)}</h3><div class="meta">${esc(b.author)}</div><div class="meta" style="margin:4px 0 8px">${b.ch.length} chapters · ${b.status}</div><span class="ch">${C(b).n}</span></div></a>`}
+function shelfBook(b){return `<a class="bk" style="${tvars(C(b).t)}" href="#/book/${b.id}" aria-label="${esc(b.title)}"><div class="bk-book"><div class="f"><i>${b.g||C(b).g}</i>${esc(b.title)}</div><div class="s"></div></div><span class="bkname">${esc(b.title)}</span></a>`}
+function card(b){return `<a class="cd bcard" style="${tvars(C(b).t)}" href="#/book/${b.id}"><div class="mcv">${b.g||C(b).g}</div><div><h3>${esc(b.title)}</h3><div class="meta">${esc(b.author)}</div><div class="meta" style="margin:4px 0 8px">${b.ch.length} chapters · ${b.status}</div><span class="ch">${C(b).n}</span></div></a>`}
 function catBar(active){$("cats").innerHTML=`<a href="#/home" class="${active==="home"?"on":""}">All</a>`+Object.entries(CATS).map(([k,c])=>`<a href="#/cat/${k}" class="${active===k?"on":""}">${c.g} ${c.n}</a>`).join("")}
 
 /* ============ VIEWS ============ */
@@ -384,7 +384,7 @@ function vHome(){
     <div><span class="kick">Featured · ${C(f).n}</span>
       <h1>${esc(f.title)}</h1><p class="lead">${esc(f.desc)}</p>
       <div class="acts"><a class="bt" href="#/read/${f.id}/1">Read now</a><a class="bt soft" href="#/book/${f.id}">Details</a></div></div>
-    <div class="stage" id="stage"><div class="tilt" id="tilt" style="${tvars(C(f).t)}">${f.coverUrl?`<img src="${esc(f.coverUrl)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:30px" alt="${esc(f.title)}" loading="lazy"><div class="au" style="bottom:12px;z-index:2">STORYVERSE ORIGINAL</div>`:`<div class="base"></div><div class="orb"></div><div class="orb b"></div><div class="gl">${f.g}</div><div class="tt">${esc(f.title)}</div><div class="au">STORYVERSE ORIGINAL</div>`}</div></div>
+    <div class="stage" id="stage"><div class="tilt" id="tilt" style="${tvars(C(f).t)}"><div class="base"></div><div class="orb"></div><div class="orb b"></div><div class="gl">${f.g}</div><div class="tt">${esc(f.title)}</div><div class="au">STORYVERSE ORIGINAL</div></div></div>
   </div>
   <section class="blk"><div class="sh"><h2>What are you in the mood for?</h2></div><p class="sub">Choose a mood. Find a story that speaks to it.</p>
     <div class="ringwrap"><div class="ring">${Object.entries(CATS).filter(([k])=>k!=="mature").map(([k,c],i)=>{const ang=i*(360/NC);const rad=ang*Math.PI/180;const cosA=Math.cos(rad);const visible=cosA>-0.3;const op=visible?Math.max(0.45,0.45+0.55*((cosA+1)/2)):0;const sc=visible?Math.max(0.75,0.75+0.25*((cosA+1)/2)):0.7;return`<a class="face" style="${tvars(c.t)};background:${(TH[c.t]||TH.candy).a1};transform:rotateY(${ang}deg) translateZ(${RAD}px) scale(${sc.toFixed(2)});opacity:${op.toFixed(2)}" href="#/cat/${k}"><i>${c.g}</i>${c.n}</a>`}).join("")}</div></div>
@@ -412,7 +412,7 @@ function vBook(id){
   if((b.cat==="mature")&&!LS("svc_18",false))return gate("mature");
   const fav=favs.includes(id),p=prog[id];
   return `<div class="wrap"><a class="bt soft" href="#/cat/${b.cat}" style="margin-top:14px;padding:9px 16px">← ${C(b).n}</a>
-  <div class="det"><div class="big">${b.coverUrl?`<img src="${esc(b.coverUrl)}" style="width:100%;max-width:260px;aspect-ratio:2/3;object-fit:cover;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.35);margin-bottom:12px" alt="${esc(b.title)}" loading="lazy">`:`<i>${b.g||C(b).g}</i>`}<b>${esc(b.title)}</b><span style="font-size:.75rem;letter-spacing:.14em;margin-top:10px">${esc(b.author.replace(/\s*\(.*\)/,"").toUpperCase())}</span></div>
+  <div class="det"><div class="big"><i>${b.g||C(b).g}</i><b>${esc(b.title)}</b><span style="font-size:.75rem;letter-spacing:.14em;margin-top:10px">${esc(b.author.replace(/\s*\(.*\)/,"").toUpperCase())}</span></div>
   <div><span class="ch">${C(b).n}</span><h1 style="font-size:2.2rem;margin:12px 0 4px">${esc(b.title)}</h1><div class="meta">by ${esc(b.author)} · ${b.ch.length} chapters · ${b.status}</div>
   <p style="margin:16px 0;max-width:58ch">${esc(b.desc)}</p>
   <div class="acts"><a class="bt" href="#/read/${id}/${p?p.ch:1}">${p?"Continue reading":"Read now"}</a><button class="bt alt" onclick="toggleFav('${id}')">${fav?"♥ Saved":"♡ Save"}</button>${b.cat!=="mature"?`<a class="bt" href="/book/${id}/hi/" style="background:${(TH[C(b).t]||TH.candy).a2};border-color:${(TH[C(b).t]||TH.candy).a2}">🇮🇳 हिंदी में पढ़ें</a>`:""}</div>
@@ -519,11 +519,11 @@ function vEditor(){
   <select class="in" onchange="D.cat=this.value">${Object.entries(CATS).map(([k,c])=>`<option value="${k}" ${D.cat===k?"selected":""}>${esc(c.g)} ${esc(c.n)}</option>`).join("")}</select>
   <label class="lbl">Status</label><select class="in" onchange="D.status=this.value">${["Ongoing","Completed"].map(s=>`<option ${D.status===s?"selected":""}>${s}</option>`).join("")}</select>
   <label class="lbl">Short description</label><textarea class="in" rows="3" oninput="D.desc=this.value">${esc(D.desc)}</textarea>
-  <label class="lbl" style="margin-top:4px">Cover image <span style="font-weight:400;opacity:.7">(optional — replaces the emoji cover)</span></label>
+  <label class="lbl">Cover image <span style="font-weight:400;opacity:.7">(optional)</span></label>
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
-    ${D.coverUrl?`<img src="${esc(D.coverUrl)}" style="width:80px;height:107px;object-fit:cover;border-radius:14px;box-shadow:4px 4px 10px var(--lo)" alt="cover">`:'<div style="width:80px;height:107px;border-radius:14px;background:var(--lo);display:flex;align-items:center;justify-content:center;font-size:2rem;opacity:.5">${C({cat:D.cat}).g||"📖"}</div>'}
+    ${D.coverUrl?`<img src="${esc(D.coverUrl)}" style="width:80px;height:107px;object-fit:cover;border-radius:14px;box-shadow:4px 4px 10px var(--lo)" alt="cover">`:'<div style="width:80px;height:107px;border-radius:14px;background:var(--lo);display:flex;align-items:center;justify-content:center;font-size:2rem;opacity:.5">📖</div>'}
     <div style="display:flex;flex-direction:column;gap:8px">
-      <label class="bt soft" style="cursor:pointer;font-size:.82rem;padding:9px 16px" id="cvLbl">🖼️ Upload cover <input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadCover(this)" style="display:none"></label>
+      <label class="bt soft" style="cursor:pointer;font-size:.82rem;padding:9px 16px">🖼️ Upload cover <input type="file" accept="image/jpeg,image/png,image/webp" onchange="uploadCover(this)" style="display:none"></label>
       ${D.coverUrl?`<button class="bt soft" style="font-size:.78rem;padding:7px 14px;color:var(--a1)" onclick="D.coverUrl='';route();applyTheme('candy')">✕ Remove cover</button>`:''}
       <div id="cvStatus" style="font-size:.8rem;opacity:.8"></div>
     </div>
@@ -616,7 +616,6 @@ async function uploadCover(inp){
   if(!allowed.includes(f.type)){if(st)st.textContent="❌ Only JPEG, PNG or WebP";inp.value="";return}
   if(st)st.textContent="⏳ Uploading…";
   try{
-    // Get current auth token
     const tok=SB.s&&SB.s.access_token;
     if(!tok){if(st)st.textContent="❌ Not logged in";return}
     const fd=new FormData();fd.append("file",f);fd.append("token",tok);
@@ -625,7 +624,6 @@ async function uploadCover(inp){
     if(!r.ok||!data.url){if(st)st.textContent="❌ "+(data.error||"Upload failed");return}
     D.coverUrl=data.url;
     if(st)st.textContent="✅ Cover uploaded!";
-    // Re-render form to show preview
     setTimeout(()=>{route();applyTheme("candy");setTimeout(()=>{const s=$("cvStatus");if(s)s.textContent="✅ Cover uploaded!"},50)},100);
   }catch(e){console.error(e);if(st)st.textContent="❌ Upload failed — check connection"}
   inp.value="";
